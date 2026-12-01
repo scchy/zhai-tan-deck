@@ -1,0 +1,10 @@
+{
+  "id": "card_burn_incense",
+  "name": "焚香",
+  "faction": "folk",
+  "yang_cost": 0,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": 2 }
+  ]
+}

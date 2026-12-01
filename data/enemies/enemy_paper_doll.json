@@ -1,0 +1,8 @@
+{
+  "id": "enemy_paper_doll",
+  "name": "纸扎童子",
+  "max_hp": 30,
+  "attack_damage": 7,
+  "defend_block": 6,
+  "intent_pattern": ["attack", "defend"]
+}

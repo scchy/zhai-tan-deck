@@ -1,0 +1,11 @@
+{
+  "id": "card_sacrifice_paper",
+  "name": "焚纸引火",
+  "faction": "paper",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "sacrifice_paper", "value": 1, "paper_id": "paper_doll" },
+    { "type": "damage", "value": 9, "target": "selected_enemy" }
+  ]
+}
