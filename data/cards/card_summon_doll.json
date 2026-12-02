@@ -1,0 +1,10 @@
+{
+  "id": "card_summon_doll",
+  "name": "剪纸人",
+  "faction": "paper",
+  "yang_cost": 1,
+  "sha_delta": 1,
+  "effects": [
+    { "type": "summon_paper", "paper_id": "paper_doll" }
+  ]
+}

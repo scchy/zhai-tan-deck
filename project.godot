@@ -8,6 +8,11 @@ config/features=PackedStringArray("4.3")
 [editor_plugins]
 enabled=PackedStringArray("gut")
 
+[autoload]
+
+CardDBSingleton="*res://scripts/autoload/card_db_autoload.gd"
+EventBusSingleton="*res://scripts/autoload/event_bus_autoload.gd"
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

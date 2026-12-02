@@ -1,0 +1,11 @@
+{
+  "id": "card_invite_wulei",
+  "name": "请五雷",
+  "faction": "wulei",
+  "yang_cost": 2,
+  "sha_delta": 2,
+  "effects": [
+    { "type": "invoke_deity", "deity_id": "wulei" },
+    { "type": "damage", "value": 12, "target": "all_enemies" }
+  ]
+}
