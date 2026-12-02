@@ -1,6 +1,10 @@
 # 战斗界面
 
-表现层只在 `scenes/`。战斗规则留在 `scripts/combat` 与 `scripts/effects`，不要为界面改数值、出牌或煞气规则。
+战斗规则留在 `scripts/combat` 与 `scripts/effects`。不要为界面改数值、出牌或煞气规则。
+
+画面是 `ui/combat/` 里的 HTML / CSS / JS。Godot 只把 `CombatState` 收成 JSON 快照送过去，并收回 play / end / restart。不要在 JavaScript 里再写一套战斗规则。`preview.json` 只是给浏览器看的静帧。
+
+禁止再用几何图形冒充人物：不要圆、方块、梯子计量器或菱形意图。旅人和纸扎童子用绘制好的立绘，院子用背景画，意图和煞气用做好的图标与刻度。
 
 ## 三区
 

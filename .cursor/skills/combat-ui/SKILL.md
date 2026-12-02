@@ -9,7 +9,11 @@ description: Layout and art rules for the 纸符志 playable combat screen. Use 
 
 ## 别动规则层
 
-`scenes/` 只做表现。不要改 `scripts/combat`、`scripts/effects` 或卡牌 JSON 的行为。出牌、阳气、煞气仍走现有 `CombatState`。
+不要改 `scripts/combat`、`scripts/effects` 或卡牌 JSON 的行为。出牌、阳气、煞气仍走现有 `CombatState`。
+
+表现在 `ui/combat/`。Godot 用 JSON 快照驱动它，HTML 只回传 play / end / restart。不要在 JavaScript 里重写规则。`preview.json` 是预览静帧，不是第二套战斗。
+
+禁止几何占位人：圆头、矩形袍、梯子状煞气、菱形意图都不要再做。用立绘、院子背景、纸符牌框和做好的图标。
 
 ## 布局
 
