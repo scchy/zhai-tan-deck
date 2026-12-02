@@ -116,22 +116,68 @@ header h1 {
 .fighter.enemy { right: 0.6vw; width: min(520px, 38vw); align-items: flex-end; }
 
 .portrait {
+  position: relative;
+  z-index: 1;
   height: min(58vh, 680px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 18px 10px rgba(48, 28, 16, 0.32));
   pointer-events: none;
 }
 
-/* Face the doll across the courtyard. The painted pose looks toward image-left. */
 .fighter.player .portrait {
-  transform: scaleX(-1);
+  animation: rim-gold 2.8s ease-in-out infinite;
+}
+
+.fighter.enemy .portrait {
+  animation: rim-cinnabar 2.6s ease-in-out infinite;
+}
+
+.ink-floor {
+  position: absolute;
+  z-index: 0;
+  left: -12%;
+  bottom: 78px;
+  width: 124%;
+  pointer-events: none;
+  opacity: 0.88;
+  animation: ink-drift 5.5s ease-in-out infinite;
+}
+
+.ink-floor-enemy {
+  left: -8%;
+  bottom: 64px;
+  animation-duration: 6.4s;
+  animation-direction: alternate;
+}
+
+@keyframes ink-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  50% { transform: translate3d(-8px, 3px, 0) scale(1.04); opacity: 0.95; }
+}
+
+@keyframes rim-gold {
+  0%, 100% {
+    filter: drop-shadow(0 16px 8px rgba(48, 28, 16, 0.28)) drop-shadow(0 0 0 rgba(230, 179, 74, 0));
+  }
+  50% {
+    filter: drop-shadow(0 16px 8px rgba(48, 28, 16, 0.28)) drop-shadow(0 0 12px rgba(230, 179, 74, 0.85)) drop-shadow(0 0 18px rgba(199, 62, 50, 0.35));
+  }
+}
+
+@keyframes rim-cinnabar {
+  0%, 100% {
+    filter: drop-shadow(0 16px 8px rgba(48, 28, 16, 0.28)) drop-shadow(0 0 0 rgba(199, 62, 50, 0));
+  }
+  50% {
+    filter: drop-shadow(0 16px 8px rgba(48, 28, 16, 0.28)) drop-shadow(0 0 14px rgba(199, 62, 50, 0.8)) drop-shadow(0 0 20px rgba(230, 179, 74, 0.45));
+  }
 }
 
 .sha-wrap {
   position: absolute;
-  left: calc(100% - 8px);
+  z-index: 3;
+  left: calc(100% + 6px);
   bottom: 150px;
   width: 46px;
   display: flex;
@@ -159,7 +205,15 @@ header h1 {
 }
 
 .sha-cell.lit { background: var(--mineral); }
-.sha-cell.mark { box-shadow: inset 0 0 0 2px var(--gold); }
+.sha-cell.mark {
+  box-shadow: inset 0 0 0 2px var(--gold);
+  animation: sha-tick 2.8s ease-in-out infinite;
+}
+
+@keyframes sha-tick {
+  0%, 100% { box-shadow: inset 0 0 0 2px var(--gold); }
+  50% { box-shadow: inset 0 0 0 2px #fff1c4, 0 0 8px rgba(230, 179, 74, 0.85); }
+}
 
 #sha-caption {
   margin: 6px 0 0;
@@ -178,6 +232,12 @@ header h1 {
   padding: 4px 10px 4px 4px;
   background: rgba(255, 246, 228, 0.94);
   border: 2px solid var(--gold);
+  animation: intent-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes intent-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(199, 62, 50, 0); }
+  50% { box-shadow: 0 0 16px rgba(199, 62, 50, 0.55), 0 0 8px rgba(230, 179, 74, 0.45); }
 }
 
 .intent img { width: 64px; height: 64px; }
@@ -190,6 +250,8 @@ header h1 {
 }
 
 .plate {
+  position: relative;
+  z-index: 2;
   width: 100%;
   margin-top: -26px;
   text-align: center;
@@ -280,6 +342,12 @@ footer > * { pointer-events: auto; }
 .bead.on {
   background: radial-gradient(circle at 35% 35%, #f3d7a2, var(--cinnabar) 55%, #8e241c);
   border-color: var(--gold);
+  animation: yang-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes yang-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(230, 179, 74, 0); }
+  50% { box-shadow: 0 0 10px rgba(230, 179, 74, 0.9); }
 }
 
 #yang-caption, .pile {
@@ -320,6 +388,7 @@ footer > * { pointer-events: auto; }
   transform: translateY(-88px) scale(1.16) rotate(0deg);
   z-index: 6;
   outline: none;
+  filter: drop-shadow(0 0 10px rgba(230, 179, 74, 0.75));
 }
 
 .card.dim {
