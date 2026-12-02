@@ -105,23 +105,28 @@ header h1 {
 .fighter {
   position: absolute;
   z-index: 2;
-  bottom: 188px;
+  bottom: 128px;
   width: min(360px, 28vw);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.fighter.player { left: 5vw; }
-.fighter.enemy { right: 4vw; align-items: flex-end; }
+.fighter.player { left: 1.2vw; width: min(460px, 34vw); }
+.fighter.enemy { right: 0.6vw; width: min(520px, 38vw); align-items: flex-end; }
 
 .portrait {
-  height: min(54vh, 620px);
+  height: min(58vh, 680px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 0 rgba(60, 36, 24, 0.16));
+  filter: drop-shadow(0 18px 10px rgba(48, 28, 16, 0.32));
   pointer-events: none;
+}
+
+/* Face the doll across the courtyard. The painted pose looks toward image-left. */
+.fighter.player .portrait {
+  transform: scaleX(-1);
 }
 
 .sha-wrap {
@@ -186,7 +191,7 @@ header h1 {
 
 .plate {
   width: 100%;
-  margin-top: -8px;
+  margin-top: -26px;
   text-align: center;
 }
 
