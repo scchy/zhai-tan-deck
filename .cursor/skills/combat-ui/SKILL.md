@@ -11,7 +11,7 @@ description: Layout and art rules for the 纸符志 playable combat screen. Use 
 
 不要改 `scripts/combat`、`scripts/effects` 或卡牌 JSON 的行为。出牌、阳气、煞气仍走现有 `CombatState`。
 
-表现在 `ui/combat/`。Godot 用 JSON 快照驱动它，HTML 只回传 play / end / restart / choose / travel / buy / remove / leave。不要在 JavaScript 里重写规则。`preview.json` 和 `?frame=map` / `?frame=shop` / `?frame=reward` 的静帧不是第二套战斗。
+表现在 `ui/combat/`。Godot 用 JSON 快照驱动它，HTML 只回传 play / end / restart / choose / travel / buy / remove / leave / pick。不要在 JavaScript 里重写规则。`preview.json` 和 `?frame=map` / `?frame=shop` / `?frame=event` 的静帧不是第二套战斗。
 
 禁止几何占位人：圆头、矩形袍、梯子状煞气、菱形意图都不要再做。用立绘、院子背景、纸符牌框和做好的图标。
 
@@ -28,7 +28,7 @@ description: Layout and art rules for the 纸符志 playable combat screen. Use 
 - 牌库张数和弃牌张数始终可见。
 - 战斗记录只留两三行，不要横贯中场的宽日志。
 
-快捷键：地图 `1`–`9` 选路；战斗 `1`–`9` 出牌，`Space` / `Enter` 结束回合，奖励 `1`–`3` 择符；铺里 `1`–`3` 买符，`X` 后 `1`–`9` 抽牌，`Space` / `Enter` 离开；`R` 从头再来。
+快捷键：地图 `1`–`9` 选路；战斗 `1`–`9` 出牌，`Space` / `Enter` 结束回合，奖励 `1`–`3` 择符；铺里 `1`–`3` 买符，`X` 后 `1`–`9` 抽牌，`Space` / `Enter` 离开；遇见 `1`–`3` 选一项；`R` 从头再来。
 
 按 1920×1080、16:9 来排。牌和结束回合用大点击目标。
 

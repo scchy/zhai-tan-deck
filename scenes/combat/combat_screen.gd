@@ -75,6 +75,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			var road_index: int = int(key_event.keycode) - int(KEY_1)
 			_act(host.travel(road_index))
 		return
+	if phase == RunSession.PHASE_EVENT:
+		if key_event.keycode >= KEY_1 and key_event.keycode <= KEY_3:
+			var choice_index: int = int(key_event.keycode) - int(KEY_1)
+			_act(host.pick_choice(choice_index))
+		return
 	if phase == RunSession.PHASE_SHOP:
 		if key_event.keycode == KEY_X:
 			_shop_removing = not _shop_removing

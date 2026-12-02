@@ -7,6 +7,7 @@ extends RefCounted
 const KIND_START: String = "start"
 const KIND_COMBAT: String = "combat"
 const KIND_SHOP: String = "shop"
+const KIND_EVENT: String = "event"
 const KIND_END: String = "end"
 
 var road_id: String = ""
@@ -14,6 +15,7 @@ var road_name: String = ""
 var incense_start: int = 0
 var order: Array[String] = []
 var nodes: Dictionary = {}
+var events_by_node: Dictionary = {}
 
 
 func load_from_path(path: String) -> bool:
@@ -35,6 +37,7 @@ func load_from_path(path: String) -> bool:
 func load_from_dict(data: Dictionary, context: String) -> bool:
 	order = []
 	nodes = {}
+	events_by_node = {}
 	var id_raw: Variant = JsonReader.require_string(data, "id", context)
 	if id_raw == null:
 		return false
@@ -91,6 +94,11 @@ func load_from_dict(data: Dictionary, context: String) -> bool:
 				return false
 			current["enemyName"] = enemy.display_name
 			nodes[str(current["id"])] = current
+		elif str(current["kind"]) == KIND_EVENT:
+			var loaded: RoadEvent = RoadEvent.new()
+			if not loaded.load_from_path(str(current["event"])):
+				return false
+			events_by_node[str(current["id"])] = loaded
 	return true
 
 
@@ -100,6 +108,13 @@ func start_id() -> String:
 		if str(node["kind"]) == KIND_START:
 			return str(node["id"])
 	return ""
+
+
+func event_for(node_id: String) -> RoadEvent:
+	if not events_by_node.has(node_id):
+		push_error("RoadAct: node '%s' has no event" % node_id)
+		return null
+	return events_by_node[node_id] as RoadEvent
 
 
 func node(node_id: String) -> Dictionary:
@@ -118,7 +133,7 @@ func _node_from_dict(data: Dictionary, context: String) -> Dictionary:
 	if id_raw == null or name_raw == null or kind_raw == null or column_raw == null or row_raw == null:
 		return {}
 	var kind: String = str(kind_raw)
-	if kind != KIND_START and kind != KIND_COMBAT and kind != KIND_SHOP and kind != KIND_END:
+	if kind != KIND_START and kind != KIND_COMBAT and kind != KIND_SHOP and kind != KIND_EVENT and kind != KIND_END:
 		push_error("%s unknown kind '%s'" % [context, kind])
 		return {}
 	if int(column_raw) < 0 or int(row_raw) < 0:
@@ -135,11 +150,17 @@ func _node_from_dict(data: Dictionary, context: String) -> Dictionary:
 			return {}
 		next_ids.append(str(next_raw[i]))
 	var enemy_path: String = ""
+	var event_path: String = ""
 	if kind == KIND_COMBAT:
 		var enemy_raw: Variant = JsonReader.require_string(data, "enemy", context)
 		if enemy_raw == null:
 			return {}
 		enemy_path = str(enemy_raw)
+	elif kind == KIND_EVENT:
+		var event_raw: Variant = JsonReader.require_string(data, "event", context)
+		if event_raw == null:
+			return {}
+		event_path = str(event_raw)
 	var incense_raw: Variant = JsonReader.optional_int(data, "incense", 0, context)
 	if incense_raw == null:
 		return {}
@@ -154,6 +175,7 @@ func _node_from_dict(data: Dictionary, context: String) -> Dictionary:
 	node["row"] = int(row_raw)
 	node["enemy"] = enemy_path
 	node["enemyName"] = ""
+	node["event"] = event_path
 	node["incense"] = int(incense_raw)
 	node["next"] = next_ids
 	return node

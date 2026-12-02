@@ -37,7 +37,8 @@ func test_winning_returns_to_the_map_with_incense_and_a_card() -> void:
 	assert_eq(run.deck_ids.size(), before + 1)
 	assert_eq(run.deck_ids[run.deck_ids.size() - 1], offer_id)
 	assert_eq(run.run_phase, RunSession.PHASE_MAP)
-	assert_eq(_open_index(run, "纸马桥") >= 0, true)
+	assert_eq(_open_index(run, "井台") >= 0, true)
+	assert_eq(_open_index(run, "纸马桥"), -1)
 	assert_eq(str((run.snapshot()["enemy"] as Dictionary)["id"]), "enemy_paper_doll")
 	assert_false(run.choose_reward(0))
 
@@ -47,6 +48,10 @@ func test_next_fight_is_the_chosen_node() -> void:
 	run.start_fight(1)
 	_win(run, "纸扎巷")
 	assert_true(run.choose_reward(0))
+	assert_true(run.travel(_open_index(run, "井台")))
+	assert_eq(run.run_phase, RunSession.PHASE_EVENT)
+	assert_true(run.pick_choice(2))
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
 	assert_true(run.travel(_open_index(run, "纸马桥")))
 	var enemy: Dictionary = run.snapshot()["enemy"]
 	assert_eq(str(enemy["id"]), "enemy_paper_horse")
@@ -80,8 +85,9 @@ func test_shop_buy_remove_and_leave() -> void:
 	assert_false(run.remove_deck_card(0))
 	assert_true(run.leave_shop())
 	assert_eq(run.run_phase, RunSession.PHASE_MAP)
-	assert_eq(_open_index(run, "纸马桥") >= 0, true)
-	assert_eq(_open_index(run, "石坊") >= 0, true)
+	assert_eq(_open_index(run, "土地龛") >= 0, true)
+	assert_eq(_open_index(run, "纸马桥"), -1)
+	assert_eq(_open_index(run, "石坊"), -1)
 	assert_false(run.buy_ware(0))
 	assert_false(run.leave_shop())
 
@@ -104,8 +110,12 @@ func test_last_node_is_a_victory_and_restart_resets() -> void:
 	run.start_fight(1)
 	_win(run, "纸扎巷")
 	assert_true(run.choose_reward(1))
+	assert_true(run.travel(_open_index(run, "井台")))
+	assert_true(run.pick_choice(2))
 	_win(run, "纸马桥")
 	assert_true(run.choose_reward(1))
+	assert_true(run.travel(_open_index(run, "纸铺")))
+	assert_true(run.pick_choice(2))
 	_win(run, "石坊")
 	assert_true(run.choose_reward(1))
 	assert_eq(run.incense, 70)
@@ -139,7 +149,7 @@ func test_unknown_node_kind_is_rejected() -> void:
 		"name": "坏路",
 		"incense_start": 0,
 		"nodes": [
-			{"id": "only", "name": "事件", "kind": "event", "column": 0, "row": 0, "next": []},
+			{"id": "only", "name": "歇脚", "kind": "rest", "column": 0, "row": 0, "next": []},
 		],
 	}
 	assert_false(road.load_from_dict(data, "test road"))

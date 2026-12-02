@@ -16,6 +16,11 @@ const shopWares = document.getElementById("shop-wares");
 const shopDeck = document.getElementById("shop-deck");
 const shopRemove = document.getElementById("shop-remove");
 const shopLeave = document.getElementById("shop-leave");
+const eventEl = document.getElementById("event");
+const eventTitle = document.getElementById("event-title");
+const eventText = document.getElementById("event-text");
+const eventChoices = document.getElementById("event-choices");
+const roadHpEl = document.getElementById("road-hp");
 const encounterEl = document.getElementById("encounter");
 const enemyPortrait = document.querySelector(".fighter.enemy .portrait");
 const rewardEl = document.getElementById("reward");
@@ -101,7 +106,13 @@ function render(data) {
   if (appEl) {
     appEl.classList.toggle("mode-map", phase === "map" || phase === "done");
     appEl.classList.toggle("mode-shop", phase === "shop");
+    appEl.classList.toggle("mode-event", phase === "event");
     appEl.classList.toggle("mode-fight", phase === "fight" || phase === "reward");
+  }
+  if (roadHpEl) {
+    var showHp = phase === "map" || phase === "event" || phase === "shop" || phase === "done";
+    roadHpEl.hidden = !showHp;
+    roadHpEl.textContent = "气血 " + (data.playerHp || 0) + "/" + (data.playerMaxHp || 0);
   }
   if (incenseEl) {
     incenseEl.textContent = "香火 " + (data.incense || 0);
@@ -114,6 +125,7 @@ function render(data) {
   }
   paintRoad(data, phase);
   paintShop(data, phase);
+  paintEvent(data, phase);
   if (enemyPortrait && data.enemy && data.enemy.id) {
     enemyPortrait.src = enemyArt(data.enemy.id);
   }
@@ -144,10 +156,11 @@ function render(data) {
   }
 }
 
-function nodeAnchor(node) {
+function nodeAnchor(node, maxCol) {
+  var step = maxCol > 0 ? 78 / maxCol : 16;
   return {
-    x: 10 + (node.column || 0) * 18,
-    y: 22 + (node.row || 0) * 24,
+    x: 6 + (node.column || 0) * step,
+    y: 20 + (node.row || 0) * 24,
   };
 }
 
@@ -157,6 +170,9 @@ function kindLabel(kind) {
   }
   if (kind === "shop") {
     return "香烛";
+  }
+  if (kind === "event") {
+    return "遇见";
   }
   if (kind === "end") {
     return "出巷";
@@ -177,10 +193,16 @@ function paintRoad(data, phase) {
   }
   const map = data.map || {};
   const nodes = map.nodes || [];
+  var maxCol = 0;
+  nodes.forEach(function (node) {
+    if ((node.column || 0) > maxCol) {
+      maxCol = node.column;
+    }
+  });
   const byId = {};
   nodes.forEach(function (node) {
     byId[node.id] = node;
-    const spot = nodeAnchor(node);
+    const spot = nodeAnchor(node, maxCol);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "road-node state-" + (node.state || "locked");
@@ -199,6 +221,8 @@ function paintRoad(data, phase) {
       }
     } else if (node.kind === "shop") {
       button.appendChild(line("road-detail", "请符"));
+    } else if (node.kind === "event") {
+      button.appendChild(line("road-detail", "有人招呼"));
     } else if (node.state === "current") {
       button.appendChild(line("road-detail", "你在这"));
     }
@@ -218,8 +242,8 @@ function paintRoad(data, phase) {
     if (!from || !to) {
       return;
     }
-    const a = nodeAnchor(from);
-    const b = nodeAnchor(to);
+    const a = nodeAnchor(from, maxCol);
+    const b = nodeAnchor(to, maxCol);
     const x1 = a.x + 7;
     const y1 = a.y + 9;
     const x2 = b.x + 7;
@@ -274,6 +298,40 @@ function wareBlock(card, caption, onClick) {
   wrap.appendChild(makeCard(card, onClick));
   wrap.appendChild(line("price", caption));
   return wrap;
+}
+
+function paintEvent(data, phase) {
+  if (!eventEl) {
+    return;
+  }
+  const showing = phase === "event";
+  eventEl.hidden = !showing;
+  if (!showing || !eventChoices) {
+    return;
+  }
+  const scene = data.event || {};
+  if (eventTitle) {
+    eventTitle.textContent = scene.title || "";
+  }
+  if (eventText) {
+    eventText.textContent = scene.text || "";
+  }
+  eventChoices.replaceChildren();
+  (scene.choices || []).forEach(function (choice) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "event-choice";
+    if (!choice.affordable) {
+      button.classList.add("dim");
+    }
+    button.appendChild(line("road-key", String(choice.index + 1)));
+    button.appendChild(line("name", choice.label || ""));
+    button.appendChild(line("rules", choice.text || ""));
+    button.addEventListener("click", function () {
+      send({ cmd: "pick", index: choice.index });
+    });
+    eventChoices.appendChild(button);
+  });
 }
 
 function paintOffers(data) {
@@ -425,6 +483,12 @@ window.addEventListener("keydown", function (event) {
     }
     return;
   }
+  if (phase === "event") {
+    if (event.key >= "1" && event.key <= "3") {
+      send({ cmd: "pick", index: Number(event.key) - 1 });
+    }
+    return;
+  }
   if (phase === "shop") {
     if (event.key === "x" || event.key === "X") {
       shopRemoving = !shopRemoving;
@@ -490,6 +554,8 @@ function boot() {
     still = "preview-shop.json";
   } else if (frame === "lane") {
     still = "preview-lane.json";
+  } else if (frame === "event") {
+    still = "preview-event.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

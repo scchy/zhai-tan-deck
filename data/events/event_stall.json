@@ -1,0 +1,29 @@
+{
+  "id": "event_stall",
+  "name": "纸铺",
+  "text": "纸铺的门帘掀着。老板用尺比了比你的牌组。",
+  "choices": [
+    {
+      "label": "请黄纸甲",
+      "text": "花 8 香火\n添一张黄纸甲",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_yellow_paper_armor" }
+      ]
+    },
+    {
+      "label": "抽走一张",
+      "text": "抽走末尾一张。",
+      "effects": [
+        { "type": "remove_card", "value": 1 }
+      ]
+    },
+    {
+      "label": "换掉顶上那张",
+      "text": "第一张换成抽神签。",
+      "effects": [
+        { "type": "transform", "card": "card_draw_lots" }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ const ACT_PATH: String = "res://data/run/act_lane.json"
 
 const PHASE_MAP: String = "map"
 const PHASE_SHOP: String = "shop"
+const PHASE_EVENT: String = "event"
 const PHASE_FIGHT: String = "fight"
 const PHASE_REWARD: String = "reward"
 const PHASE_DONE: String = "done"
@@ -22,6 +23,7 @@ var state: CombatState = null
 var log_lines: Array[String] = []
 var deck_ids: Array[String] = []
 var incense: int = 0
+var player_hp: int = 0
 var run_phase: String = PHASE_MAP
 var run_result: String = ""
 var offers: Array[CardData] = []
@@ -35,6 +37,7 @@ var _cleared: Array[String] = []
 var _fights_done: int = 0
 var _sold: Array[bool] = []
 var _removed_here: bool = false
+var _pending_statuses: Array[Dictionary] = []
 
 
 func start_fight(rng_seed: int = 1) -> bool:
@@ -48,9 +51,11 @@ func start_fight(rng_seed: int = 1) -> bool:
 	_road = loaded
 	deck_ids = StarterEncounter.deck_plan()
 	incense = _road.incense_start
+	player_hp = StarterEncounter.PLAYER_HP
 	_current_id = _road.start_id()
 	_cleared = []
 	_fights_done = 0
+	_pending_statuses = []
 	run_result = ""
 	offers = []
 	wares = []
@@ -119,6 +124,8 @@ func travel(index: int) -> bool:
 		return _begin_encounter(str(node["enemy"]), str(node["name"]))
 	if kind == RoadAct.KIND_SHOP:
 		return _open_shop(str(node["name"]))
+	if kind == RoadAct.KIND_EVENT:
+		return _open_event(str(node["name"]))
 	if kind == RoadAct.KIND_END:
 		if not _cleared.has(_current_id):
 			_cleared.append(_current_id)
@@ -178,6 +185,42 @@ func remove_deck_card(index: int) -> bool:
 	return true
 
 
+func pick_choice(index: int) -> bool:
+	if run_phase != PHASE_EVENT:
+		push_error("RunSession: there is no event open")
+		return false
+	var here: RoadEvent = _current_event()
+	if here == null:
+		return false
+	if index < 0 or index >= here.choices.size():
+		push_error("RunSession: choice index %d is out of range" % index)
+		return false
+	var choice: Dictionary = here.choices[index]
+	var effects: Array = choice["effects"]
+	if not _effects_ok(effects):
+		push_error("RunSession: that choice cannot be taken")
+		return false
+	var fight_path: String = ""
+	for i in effects.size():
+		var effect: Dictionary = effects[i]
+		if str(effect["type"]) == RoadEvent.EFFECT_FIGHT:
+			fight_path = str(effect["enemy"])
+			continue
+		if not _apply_effect(effect):
+			return false
+		if player_hp <= 0:
+			player_hp = 0
+			run_phase = PHASE_DONE
+			run_result = "defeat"
+			_log("阳气散尽")
+			return true
+	if not fight_path.is_empty():
+		return _begin_encounter(fight_path, str(_road.node(_current_id)["name"]))
+	_return_to_map()
+	_log("离开%s" % here.title)
+	return true
+
+
 func leave_shop() -> bool:
 	if run_phase != PHASE_SHOP:
 		push_error("RunSession: there is no shop to leave")
@@ -212,6 +255,8 @@ func apply_command(raw: String) -> void:
 		remove_deck_card(int(data.get("index", -1)))
 	elif cmd == "leave":
 		leave_shop()
+	elif cmd == "pick":
+		pick_choice(int(data.get("index", -1)))
 	else:
 		push_error("RunSession: unknown command '%s'" % cmd)
 
@@ -224,6 +269,8 @@ func snapshot() -> Dictionary:
 		snap = CombatViewModel.build(state, log_lines)
 	snap["runPhase"] = run_phase
 	snap["incense"] = incense
+	snap["playerHp"] = player_hp
+	snap["playerMaxHp"] = StarterEncounter.PLAYER_HP
 	snap["roadName"] = ""
 	if _road != null:
 		snap["roadName"] = _road.road_name
@@ -234,7 +281,8 @@ func snapshot() -> Dictionary:
 	snap["offers"] = _offer_views()
 	snap["map"] = _map_view()
 	snap["shop"] = _shop_view()
-	if run_phase == PHASE_REWARD or run_phase == PHASE_MAP or run_phase == PHASE_SHOP:
+	snap["event"] = _event_view()
+	if run_phase == PHASE_REWARD or run_phase == PHASE_MAP or run_phase == PHASE_SHOP or run_phase == PHASE_EVENT:
 		snap["result"] = ""
 	elif run_phase == PHASE_DONE:
 		snap["result"] = run_result
@@ -301,11 +349,151 @@ func _begin_encounter(enemy_path: String, place_name: String) -> bool:
 		_unbind(state)
 	state = next
 	_bind(state)
+	if player_hp > state.player.max_hp:
+		player_hp = state.player.max_hp
+	state.player.hp = player_hp
 	run_phase = PHASE_FIGHT
 	run_result = ""
 	log_lines.clear()
 	_log("%s · %s" % [place_name, enemy.display_name])
+	_apply_pending_statuses()
 	return true
+
+
+func _open_event(place_name: String) -> bool:
+	if _current_event() == null:
+		return false
+	run_phase = PHASE_EVENT
+	log_lines.clear()
+	_log("遇见%s" % place_name)
+	return true
+
+
+func _current_event() -> RoadEvent:
+	if _road == null:
+		push_error("RunSession: no road")
+		return null
+	return _road.event_for(_current_id)
+
+
+func _effects_ok(effects: Array) -> bool:
+	var incense_left: int = incense
+	var deck_left: int = deck_ids.size()
+	for i in effects.size():
+		var effect: Dictionary = effects[i]
+		var effect_type: String = str(effect["type"])
+		if effect_type == RoadEvent.EFFECT_INCENSE:
+			incense_left += int(effect["value"])
+			if incense_left < 0:
+				return false
+		elif effect_type == RoadEvent.EFFECT_REMOVE:
+			deck_left -= int(effect["value"])
+			if deck_left < 1:
+				return false
+		elif effect_type == RoadEvent.EFFECT_ADD or effect_type == RoadEvent.EFFECT_TRANSFORM:
+			if _cards().get_card(str(effect["card"])) == null:
+				return false
+			if effect_type == RoadEvent.EFFECT_TRANSFORM and deck_left < 1:
+				return false
+		elif effect_type == RoadEvent.EFFECT_FIGHT:
+			if JsonLoader.load_enemy(str(effect["enemy"])) == null:
+				return false
+	return true
+
+
+func _apply_effect(effect: Dictionary) -> bool:
+	var effect_type: String = str(effect["type"])
+	if effect_type == RoadEvent.EFFECT_INCENSE:
+		incense += int(effect["value"])
+		if incense < 0:
+			incense = 0
+		_log("香火 %d" % incense)
+		return true
+	if effect_type == RoadEvent.EFFECT_HEAL:
+		var before: int = player_hp
+		player_hp += int(effect["value"])
+		if player_hp > StarterEncounter.PLAYER_HP:
+			player_hp = StarterEncounter.PLAYER_HP
+		_log("气血 %d" % player_hp)
+		if player_hp == before:
+			_log("气血已满")
+		return true
+	if effect_type == RoadEvent.EFFECT_DAMAGE:
+		player_hp -= int(effect["value"])
+		if player_hp < 0:
+			player_hp = 0
+		_log("磕伤，气血 %d" % player_hp)
+		return true
+	if effect_type == RoadEvent.EFFECT_ADD:
+		var added: CardData = _cards().get_card(str(effect["card"]))
+		if added == null:
+			push_error("RunSession: event card is missing")
+			return false
+		deck_ids.append(added.id)
+		_log("牌组添了 %s" % added.card_name)
+		return true
+	if effect_type == RoadEvent.EFFECT_REMOVE:
+		var count: int = int(effect["value"])
+		var removed: int = 0
+		while removed < count:
+			if deck_ids.size() <= 1:
+				push_error("RunSession: the deck must keep one card")
+				return false
+			deck_ids.remove_at(deck_ids.size() - 1)
+			removed += 1
+		_log("从牌组抽走 %d 张" % removed)
+		return true
+	if effect_type == RoadEvent.EFFECT_TRANSFORM:
+		var swapped: CardData = _cards().get_card(str(effect["card"]))
+		if swapped == null or deck_ids.is_empty():
+			push_error("RunSession: cannot transform the deck")
+			return false
+		deck_ids[0] = swapped.id
+		_log("顶上的一张换成 %s" % swapped.card_name)
+		return true
+	if effect_type == RoadEvent.EFFECT_STATUS:
+		var pending: Dictionary = {}
+		pending["status"] = str(effect["status"])
+		pending["value"] = int(effect["value"])
+		_pending_statuses.append(pending)
+		_log("下一场附上%s %d" % [CardText.status_name(str(effect["status"])), int(effect["value"])])
+		return true
+	push_error("RunSession: cannot apply effect '%s'" % effect_type)
+	return false
+
+
+func _apply_pending_statuses() -> void:
+	if state == null or state.player == null:
+		return
+	for i in _pending_statuses.size():
+		var pending: Dictionary = _pending_statuses[i]
+		state.apply_status(state.player, str(pending["status"]), int(pending["value"]))
+	_pending_statuses = []
+
+
+func _event_view() -> Dictionary:
+	var body: Dictionary = {}
+	body["title"] = ""
+	body["text"] = ""
+	body["choices"] = []
+	if run_phase != PHASE_EVENT:
+		return body
+	var here: RoadEvent = _current_event()
+	if here == null:
+		return body
+	body["title"] = here.title
+	body["text"] = here.body
+	var views: Array = []
+	for i in here.choices.size():
+		var choice: Dictionary = here.choices[i]
+		var view: Dictionary = {}
+		view["index"] = i
+		view["label"] = str(choice["label"])
+		view["text"] = str(choice["text"])
+		view["affordable"] = _effects_ok(choice["effects"])
+		views.append(view)
+	body["choices"] = views
+	return body
 
 
 func _open_shop(place_name: String) -> bool:
@@ -539,6 +727,8 @@ func _disconnect(bus: Signal, callback: Callable) -> void:
 
 
 func _on_combat_ended(victory: bool) -> void:
+	if state != null and state.player != null:
+		player_hp = state.player.hp
 	if victory:
 		var here: Dictionary = {}
 		if _road != null:

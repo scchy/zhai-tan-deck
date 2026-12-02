@@ -7,6 +7,11 @@
 	"enemy": {
 
 	},
+	"event": {
+		"choices": [],
+		"text": "",
+		"title": ""
+	},
 	"hand": [],
 	"incense": 20,
 	"log": [
@@ -24,18 +29,26 @@
 			},
 			{
 				"from": "doll",
-				"to": "horse"
+				"to": "well"
 			},
 			{
 				"from": "shop",
+				"to": "niche"
+			},
+			{
+				"from": "well",
 				"to": "horse"
 			},
 			{
-				"from": "shop",
-				"to": "stone"
+				"from": "niche",
+				"to": "horse"
 			},
 			{
 				"from": "horse",
+				"to": "stall"
+			},
+			{
+				"from": "stall",
 				"to": "stone"
 			},
 			{
@@ -79,6 +92,28 @@
 			},
 			{
 				"column": 2,
+				"enemyName": "",
+				"id": "well",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "井台",
+				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
+				"id": "niche",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "土地龛",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 3,
 				"enemyName": "纸马",
 				"id": "horse",
 				"incense": 16,
@@ -89,7 +124,18 @@
 				"state": "locked"
 			},
 			{
-				"column": 3,
+				"column": 4,
+				"enemyName": "",
+				"id": "stall",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "纸铺",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 5,
 				"enemyName": "石敢当",
 				"id": "stone",
 				"incense": 22,
@@ -100,7 +146,7 @@
 				"state": "locked"
 			},
 			{
-				"column": 4,
+				"column": 6,
 				"enemyName": "",
 				"id": "end",
 				"incense": 0,
@@ -117,6 +163,8 @@
 	"player": {
 
 	},
+	"playerHp": 48,
+	"playerMaxHp": 48,
 	"preview": true,
 	"result": "",
 	"roadName": "纸巷",
