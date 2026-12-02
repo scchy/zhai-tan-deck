@@ -41,7 +41,24 @@ button, p, h1, h2, span { font-family: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 46%;
+}
+
+.stage-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 0% 55%, rgba(18, 12, 8, 0.28), transparent 46%),
+    radial-gradient(ellipse at 100% 48%, rgba(18, 12, 8, 0.26), transparent 44%),
+    radial-gradient(ellipse at 50% 0%, rgba(230, 179, 74, 0.16), transparent 34%);
+  animation: mist-breathe 7s ease-in-out infinite;
+}
+
+@keyframes mist-breathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 
 header {
@@ -315,7 +332,7 @@ footer {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 250px;
+  height: 278px;
   display: grid;
   grid-template-columns: 150px 90px 1fr 90px 200px;
   align-items: end;
@@ -373,22 +390,23 @@ footer > * { pointer-events: auto; }
   width: clamp(138px, 9.2vw, 172px);
   height: clamp(206px, 13.6vw, 248px);
   margin: 0 -1.1vw;
-  padding: 46px 14px 16px;
+  padding: 46px 18px 22px 22px;
   border: 0;
-  background: url("assets/card-frame.svg") center / 100% 100% no-repeat;
+  background:
+    url("assets/card-frame.svg") center / 100% 100% no-repeat;
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   transform: rotate(var(--rot));
   transform-origin: 50% 130%;
-  transition: transform 160ms ease;
+  transition: transform 160ms ease, filter 160ms ease;
 }
 
 .card:hover, .card:focus-visible {
   transform: translateY(-88px) scale(1.16) rotate(0deg);
   z-index: 6;
   outline: none;
-  filter: drop-shadow(0 0 10px rgba(230, 179, 74, 0.75));
+  filter: drop-shadow(0 0 8px rgba(199, 62, 50, 0.65)) drop-shadow(0 0 14px rgba(230, 179, 74, 0.7));
 }
 
 .card.dim {
@@ -435,6 +453,7 @@ footer > * { pointer-events: auto; }
   font-size: 22px;
   font-weight: 500;
   line-height: 1.25;
+  letter-spacing: 0.04em;
 }
 
 .card .rules {
@@ -447,10 +466,10 @@ footer > * { pointer-events: auto; }
 .card::after {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
-  height: 6px;
+  left: 22px;
+  right: 36px;
+  bottom: 8px;
+  height: 3px;
   background: var(--gold);
 }
 

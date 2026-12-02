@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 252">
-  <rect x="1.5" y="1.5" width="173" height="249" rx="2" fill="#fff6e4" stroke="#a32018" stroke-width="3"/>
-  <rect x="8" y="8" width="160" height="236" fill="none" stroke="#e0b15a" stroke-width="1.5"/>
-  <path d="M14 18 C22 10 30 10 36 18" fill="none" stroke="#c73e32" stroke-width="1.4"/>
-  <path d="M162 18 C154 10 146 10 140 18" fill="none" stroke="#c73e32" stroke-width="1.4"/>
-  <path d="M14 234 C22 242 30 242 36 234" fill="none" stroke="#c73e32" stroke-width="1.4"/>
-  <path d="M162 234 C154 242 146 242 140 234" fill="none" stroke="#c73e32" stroke-width="1.4"/>
+  <rect x="1.5" y="1.5" width="173" height="249" fill="#f6e2a4" stroke="#9a241c" stroke-width="3"/>
+  <rect x="7" y="7" width="162" height="238" fill="none" stroke="#d4a24c" stroke-width="1.6"/>
+  <path d="M16 14 C28 40 12 70 22 110 C30 150 14 190 20 236" fill="none" stroke="#1c140f" stroke-width="3.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M22 20 C34 48 20 78 28 118" fill="none" stroke="#f7f1e4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M148 18 C160 16 166 28 158 36 C150 44 168 52 156 60" fill="#1c140f" opacity="0.88"/>
+  <circle cx="40" cy="228" r="5" fill="#1c140f" opacity="0.75"/>
+  <circle cx="52" cy="222" r="2.5" fill="#1c140f" opacity="0.6"/>
+  <circle cx="132" cy="40" r="3" fill="#c73e32" opacity="0.85"/>
+  <g transform="translate(138 214)" fill="none" stroke="#9a241c" stroke-width="1.4">
+    <circle cx="12" cy="12" r="11"/>
+    <circle cx="12" cy="12" r="7"/>
+    <rect x="8" y="8" width="8" height="8"/>
+  </g>
+  <path d="M10 242 H166" stroke="#c73e32" stroke-width="2" opacity="0.0"/>
 </svg>
