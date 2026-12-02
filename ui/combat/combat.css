@@ -1,0 +1,435 @@
+@font-face {
+  font-family: "ZhaiTan";
+  src: url("../../assets/fonts/ZhaiTanText-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #3c2418;
+  --cinnabar: #c73e32;
+  --lacquer: #8e241c;
+  --gold: #e6b34a;
+  --gold-deep: #a97828;
+  --mineral: #2f5f86;
+  --pine: #246b40;
+  --paper: #fff6e4;
+  --paper-deep: #f3ddb4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1d3f5c;
+  color: var(--ink);
+  font-family: "ZhaiTan", "Noto Sans SC", sans-serif;
+}
+
+button, p, h1, h2, span { font-family: inherit; }
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: linear-gradient(#a32c24, #7c1c16);
+  border-bottom: 4px solid var(--gold);
+  color: var(--paper);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+#turn {
+  margin: 0;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.ticker {
+  position: absolute;
+  z-index: 4;
+  top: 70px;
+  left: 24px;
+  width: min(420px, 34vw);
+  min-height: 64px;
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(255, 246, 228, 0.92);
+  border: 1.5px solid var(--gold-deep);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.preview-note {
+  position: absolute;
+  z-index: 5;
+  top: 70px;
+  right: 24px;
+  margin: 0;
+  padding: 6px 10px;
+  background: rgba(255, 246, 228, 0.9);
+  border: 1px solid var(--gold-deep);
+  font-size: 13px;
+}
+
+.fighter {
+  position: absolute;
+  z-index: 2;
+  bottom: 188px;
+  width: min(360px, 28vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fighter.player { left: 5vw; }
+.fighter.enemy { right: 4vw; align-items: flex-end; }
+
+.portrait {
+  height: min(54vh, 620px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 0 rgba(60, 36, 24, 0.16));
+  pointer-events: none;
+}
+
+.sha-wrap {
+  position: absolute;
+  left: calc(100% - 8px);
+  bottom: 150px;
+  width: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sha-finial { width: 46px; height: 26px; }
+
+.sha-track {
+  width: 28px;
+  padding: 4px 0;
+  background: var(--lacquer);
+  border: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sha-cell {
+  height: 16px;
+  margin: 0 3px;
+  background: var(--paper);
+  border: 1px solid var(--gold-deep);
+}
+
+.sha-cell.lit { background: var(--mineral); }
+.sha-cell.mark { box-shadow: inset 0 0 0 2px var(--gold); }
+
+#sha-caption {
+  margin: 6px 0 0;
+  width: 88px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(255, 246, 228, 0.88);
+}
+
+.intent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 4px 10px 4px 4px;
+  background: rgba(255, 246, 228, 0.94);
+  border: 2px solid var(--gold);
+}
+
+.intent img { width: 64px; height: 64px; }
+
+#intent-value {
+  min-width: 48px;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--cinnabar);
+}
+
+.plate {
+  width: 100%;
+  margin-top: -8px;
+  text-align: center;
+}
+
+.plate h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 500;
+  text-shadow: 0 1px 0 #fff6e4;
+}
+
+.hp {
+  position: relative;
+  height: 22px;
+  background: var(--paper-deep);
+  border: 2px solid var(--gold-deep);
+  overflow: hidden;
+}
+
+.hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+}
+
+.hp-fill.mineral { background: var(--mineral); }
+.hp-fill.cinnabar { background: var(--cinnabar); }
+
+.hp span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--paper);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.block {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 10px;
+  background: rgba(255, 246, 228, 0.92);
+  border: 1.5px solid var(--pine);
+  color: var(--pine);
+  font-size: 18px;
+}
+
+.statuses, .papers {
+  margin: 4px 0 0;
+  min-height: 1.2em;
+  font-size: 15px;
+  color: var(--lacquer);
+  text-shadow: 0 1px 0 #fff6e4;
+}
+
+footer {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 250px;
+  display: grid;
+  grid-template-columns: 150px 90px 1fr 90px 200px;
+  align-items: end;
+  gap: 12px;
+  padding: 0 28px 18px;
+  pointer-events: none;
+}
+
+footer > * { pointer-events: auto; }
+
+.yang { text-align: left; }
+
+.beads { display: flex; gap: 8px; height: 36px; align-items: center; }
+
+.bead {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--gold-deep);
+  box-shadow: inset 0 -4px 0 rgba(169, 120, 40, 0.25);
+}
+
+.bead.on {
+  background: radial-gradient(circle at 35% 35%, #f3d7a2, var(--cinnabar) 55%, #8e241c);
+  border-color: var(--gold);
+}
+
+#yang-caption, .pile {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: var(--ink);
+  background: rgba(255, 246, 228, 0.9);
+  display: inline-block;
+  padding: 2px 6px;
+}
+
+.hand {
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.card {
+  pointer-events: auto;
+  position: relative;
+  width: clamp(138px, 9.2vw, 172px);
+  height: clamp(206px, 13.6vw, 248px);
+  margin: 0 -1.1vw;
+  padding: 46px 14px 16px;
+  border: 0;
+  background: url("assets/card-frame.svg") center / 100% 100% no-repeat;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(var(--rot));
+  transform-origin: 50% 130%;
+  transition: transform 160ms ease;
+}
+
+.card:hover, .card:focus-visible {
+  transform: translateY(-88px) scale(1.16) rotate(0deg);
+  z-index: 6;
+  outline: none;
+}
+
+.card.dim {
+  filter: saturate(0.45) brightness(0.86);
+  cursor: default;
+}
+
+.gem {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f6d7a4, var(--cinnabar) 60%);
+  border: 1.5px solid var(--gold);
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+}
+
+.sha-tag {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  color: var(--lacquer);
+  font-size: 14px;
+}
+
+.faction {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.faction.wulei { color: var(--cinnabar); }
+.faction.paper { color: var(--gold-deep); }
+.faction.folk { color: var(--pine); }
+
+.card .name {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.card .rules {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 6px;
+  background: var(--gold);
+}
+
+.card.faction-wulei::after { background: var(--cinnabar); }
+.card.faction-paper::after { background: var(--gold-deep); }
+.card.faction-folk::after { background: var(--pine); }
+
+#end-turn, #restart {
+  height: 72px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(#d24b3c, #9d261e);
+  color: var(--paper);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+#end-turn:disabled {
+  background: #c8b48a;
+  color: var(--ink);
+  cursor: default;
+}
+
+.result[hidden] {
+  display: none;
+}
+
+.result {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 63, 92, 0.45);
+}
+
+.result-card {
+  width: min(440px, 80vw);
+  padding: 36px 28px;
+  text-align: center;
+  background: var(--paper);
+  border: 3px solid var(--cinnabar);
+  box-shadow: inset 0 0 0 6px var(--gold);
+}
+
+#result-text {
+  margin: 0 0 18px;
+  font-size: 36px;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+@media (max-width: 1100px) {
+  .portrait { height: 42vh; }
+  .fighter { bottom: 210px; }
+  .card .name { font-size: 18px; }
+}

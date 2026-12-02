@@ -1,0 +1,78 @@
+{
+  "discardCount": 1,
+  "drawCount": 8,
+  "enemy": {
+    "block": 0,
+    "hp": 30,
+    "intent": "attack",
+    "intentValue": 7,
+    "maxHp": 30,
+    "name": "纸扎童子",
+    "statuses": []
+  },
+  "hand": [
+    {
+      "affordable": true,
+      "cost": 1,
+      "faction": "wulei",
+      "factionName": "五雷",
+      "index": 0,
+      "name": "朱砂火符",
+      "rules": "伤害 6\n灼烧 2",
+      "sha": "煞+1"
+    },
+    {
+      "affordable": true,
+      "cost": 1,
+      "faction": "folk",
+      "factionName": "民俗",
+      "index": 1,
+      "name": "抽神签",
+      "rules": "抽 2 张",
+      "sha": ""
+    },
+    {
+      "affordable": true,
+      "cost": 1,
+      "faction": "folk",
+      "factionName": "民俗",
+      "index": 2,
+      "name": "抽神签",
+      "rules": "抽 2 张",
+      "sha": ""
+    },
+    {
+      "affordable": true,
+      "cost": 1,
+      "faction": "paper",
+      "factionName": "纸扎",
+      "index": 3,
+      "name": "焚纸引火",
+      "rules": "焚纸 1\n伤害 9",
+      "sha": ""
+    }
+  ],
+  "log": [
+    "一局小戏开场",
+    "旅人 获得 7 点护体",
+    "打出 黄纸甲"
+  ],
+  "phase": "player",
+  "player": {
+    "block": 7,
+    "deity": "",
+    "hp": 48,
+    "maxHp": 48,
+    "name": "旅人",
+    "papers": 0,
+    "sha": 0,
+    "shaCaption": "煞气 0/10",
+    "shaMax": 10,
+    "statuses": [],
+    "yang": 2,
+    "yangMax": 3
+  },
+  "preview": true,
+  "result": "",
+  "turn": 1
+}
