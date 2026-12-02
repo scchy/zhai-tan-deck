@@ -5,6 +5,10 @@
 const LIVE = new URLSearchParams(location.search).get("live") === "1";
 
 const turnEl = document.getElementById("turn");
+const encounterEl = document.getElementById("encounter");
+const enemyPortrait = document.querySelector(".fighter.enemy .portrait");
+const rewardEl = document.getElementById("reward");
+const offersEl = document.getElementById("offers");
 const tickerEl = document.getElementById("ticker");
 const previewNote = document.getElementById("preview-note");
 const shaTrack = document.getElementById("sha-track");
@@ -33,6 +37,7 @@ const resultText = document.getElementById("result-text");
 const restartBtn = document.getElementById("restart");
 
 let lastRaw = "";
+let latest = null;
 
 function send(cmd) {
   const raw = JSON.stringify(cmd);
@@ -60,9 +65,23 @@ function applyRaw(raw) {
   render(JSON.parse(raw));
 }
 
+function enemyArt(id) {
+  if (id === "enemy_shigandang") {
+    return "assets/shigandang.png";
+  }
+  return "assets/paper_doll.png";
+}
+
 function render(data) {
+  latest = data;
   previewNote.hidden = !data.preview;
   turnEl.textContent = "第 " + data.turn + " 回合";
+  if (encounterEl) {
+    encounterEl.textContent = "第 " + (data.encounter || 1) + " 场";
+  }
+  if (enemyPortrait) {
+    enemyPortrait.src = enemyArt(data.enemy && data.enemy.id);
+  }
   const lines = (data.log || []).slice();
   lines.reverse();
   tickerEl.textContent = lines.join("\n");
@@ -77,16 +96,37 @@ function render(data) {
   drawCount.textContent = "牌库 " + (data.drawCount || 0);
   discardCount.textContent = "弃牌 " + (data.discardCount || 0);
   paintHand(data.hand || []);
-  endTurn.disabled = data.phase !== "player";
-  if (data.result === "victory") {
+  endTurn.disabled = data.runPhase === "reward" || data.phase !== "player";
+  paintOffers(data);
+  if (data.runPhase === "done" && data.result === "victory") {
     resultEl.hidden = false;
-    resultText.textContent = "纸人散了\n你赢了";
+    resultText.textContent = "这一路走完了\n你赢了";
+  } else if (data.result === "victory" && data.runPhase !== "reward") {
+    resultEl.hidden = false;
+    resultText.textContent = "这一场赢了\n你赢了";
   } else if (data.result === "defeat") {
     resultEl.hidden = false;
     resultText.textContent = "阳气散尽\n你输了";
   } else {
     resultEl.hidden = true;
   }
+}
+
+function paintOffers(data) {
+  if (!rewardEl || !offersEl) {
+    return;
+  }
+  const showing = data.runPhase === "reward";
+  rewardEl.hidden = !showing;
+  offersEl.replaceChildren();
+  if (!showing) {
+    return;
+  }
+  (data.offers || []).forEach(function (card) {
+    offersEl.appendChild(makeCard(card, function () {
+      send({ cmd: "choose", index: card.index });
+    }));
+  });
 }
 
 function paintFighter(body, nameEl, hpEl, fillEl, blockEl, statusEl) {
@@ -144,25 +184,29 @@ function paintHand(cards) {
   handEl.replaceChildren();
   const mid = (cards.length - 1) / 2;
   cards.forEach(function (card, i) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "card faction-" + (card.faction || "folk");
-    if (!card.affordable) {
-      button.classList.add("dim");
-    }
     const rot = (i - mid) * 6;
-    button.style.setProperty("--rot", rot + "deg");
-    button.style.setProperty("--lift", String(Math.abs(rot)));
-    button.appendChild(gem(String(card.cost)));
-    button.appendChild(line("sha-tag", card.sha || ""));
-    button.appendChild(line("faction " + (card.faction || ""), card.factionName || ""));
-    button.appendChild(line("name", card.name || ""));
-    button.appendChild(line("rules", card.rules || ""));
-    button.addEventListener("click", function () {
+    const button = makeCard(card, function () {
       send({ cmd: "play", index: card.index });
     });
+    button.style.setProperty("--rot", rot + "deg");
     handEl.appendChild(button);
   });
+}
+
+function makeCard(card, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "card faction-" + (card.faction || "folk");
+  if (!card.affordable) {
+    button.classList.add("dim");
+  }
+  button.appendChild(gem(String(card.cost)));
+  button.appendChild(line("sha-tag", card.sha || ""));
+  button.appendChild(line("faction " + (card.faction || ""), card.factionName || ""));
+  button.appendChild(line("name", card.name || ""));
+  button.appendChild(line("rules", card.rules || ""));
+  button.addEventListener("click", onClick);
+  return button;
 }
 
 function gem(text) {
@@ -191,6 +235,14 @@ window.addEventListener("keydown", function (event) {
   if (event.repeat) {
     return;
   }
+  if (latest && latest.runPhase === "reward") {
+    if (event.key === "r" || event.key === "R") {
+      send({ cmd: "restart" });
+    } else if (event.key >= "1" && event.key <= "3") {
+      send({ cmd: "choose", index: Number(event.key) - 1 });
+    }
+    return;
+  }
   if (event.key === " " || event.key === "Enter") {
     event.preventDefault();
     send({ cmd: "end" });
@@ -217,7 +269,14 @@ function boot() {
     window.setInterval(refresh, 250);
     return;
   }
-  fetch("preview.json").then(function (resp) {
+  var still = "preview.json";
+  var frame = new URLSearchParams(location.search).get("frame");
+  if (frame === "reward") {
+    still = "preview-reward.json";
+  } else if (frame === "fight2") {
+    still = "preview-fight2.json";
+  }
+  fetch(still).then(function (resp) {
     return resp.json();
   }).then(function (data) {
     data.preview = true;

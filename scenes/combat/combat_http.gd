@@ -4,14 +4,14 @@ extends Node
 ## Localhost bridge so the HTML HUD can read a snapshot and send commands.
 ## It does not decide damage, costs, or 煞气.
 
-var host: CombatHost = null
+var host: CombatPresenter = null
 var port: int = 0
 
 var _server: TCPServer = null
 var _clients: Array[Dictionary] = []
 
 
-func start(next_host: CombatHost) -> int:
+func start(next_host: CombatPresenter) -> int:
 	host = next_host
 	_server = TCPServer.new()
 	var candidate: int = 8741

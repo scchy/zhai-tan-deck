@@ -84,7 +84,12 @@ header h1 {
   letter-spacing: 0.12em;
 }
 
-#turn {
+.header-meta {
+  display: flex;
+  gap: 22px;
+}
+
+#turn, #encounter {
   margin: 0;
   font-size: 22px;
   color: var(--gold);
@@ -492,8 +497,51 @@ footer > * { pointer-events: auto; }
   cursor: default;
 }
 
-.result[hidden] {
+.result[hidden],
+.reward[hidden] {
   display: none;
+}
+
+.reward {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 63, 92, 0.45);
+}
+
+.reward-board {
+  width: min(860px, 92vw);
+  padding: 28px 24px 32px;
+  text-align: center;
+  background: rgba(255, 246, 228, 0.96);
+  border: 3px solid var(--cinnabar);
+  box-shadow: inset 0 0 0 6px var(--gold);
+}
+
+.reward-board h2 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.reward-board p {
+  margin: 0 0 18px;
+  font-size: 18px;
+}
+
+.offer-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.offer-row .card,
+.offer-row .card:hover,
+.offer-row .card:focus-visible {
+  margin: 0;
+  transform: none;
 }
 
 .result {

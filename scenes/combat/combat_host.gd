@@ -1,5 +1,5 @@
 class_name CombatHost
-extends RefCounted
+extends CombatPresenter
 
 ## Owns one fight and the short log. Rules stay on CombatState.
 ## The HTML HUD only sends play / end / restart.

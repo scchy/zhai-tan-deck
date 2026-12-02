@@ -12,7 +12,10 @@
     <div class="stage-mist" aria-hidden="true"></div>
     <header>
       <h1>纸符志</h1>
-      <p id="turn">第 1 回合</p>
+      <div class="header-meta">
+        <p id="encounter">第 1 场</p>
+        <p id="turn">第 1 回合</p>
+      </div>
     </header>
     <aside id="ticker" class="ticker"></aside>
     <p id="preview-note" class="preview-note" hidden>浏览器预览。出牌与煞气的规则只在 Godot 里计算。</p>
@@ -68,6 +71,14 @@
       <p id="discard-count" class="pile">弃牌 0</p>
       <button id="end-turn" type="button">结束回合</button>
     </footer>
+
+    <div id="reward" class="reward" hidden>
+      <div class="reward-board">
+        <h2>择一纸符</h2>
+        <p>这一场赢了。选一张加入牌组，再迎下一场。</p>
+        <div id="offers" class="offer-row"></div>
+      </div>
+    </div>
 
     <div id="result" class="result" hidden>
       <div class="result-card">

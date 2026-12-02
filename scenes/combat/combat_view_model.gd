@@ -77,6 +77,7 @@ static func _enemy(state: CombatState) -> Dictionary:
 		body["maxHp"] = 0
 		body["block"] = 0
 		body["statuses"] = []
+		body["id"] = ""
 		body["intent"] = ""
 		body["intentValue"] = 0
 		return body
@@ -90,6 +91,7 @@ static func _enemy(state: CombatState) -> Dictionary:
 		value = enemy.attack_damage
 	elif intent == EnemyData.INTENT_DEFEND:
 		value = enemy.defend_block
+	body["id"] = enemy.id
 	body["name"] = enemy.display_name
 	body["hp"] = enemy.hp
 	body["maxHp"] = enemy.max_hp
@@ -98,6 +100,31 @@ static func _enemy(state: CombatState) -> Dictionary:
 	body["intent"] = intent
 	body["intentValue"] = value
 	return body
+
+
+static func card_view(card: CardData, index: int, affordable: bool) -> Dictionary:
+	var entry: Dictionary = {}
+	if card == null:
+		push_error("CombatViewModel: null card")
+		entry["index"] = index
+		entry["name"] = ""
+		entry["cost"] = 0
+		entry["sha"] = ""
+		entry["faction"] = ""
+		entry["factionName"] = ""
+		entry["rules"] = ""
+		entry["affordable"] = false
+		return entry
+	entry["index"] = index
+	entry["id"] = card.id
+	entry["name"] = card.card_name
+	entry["cost"] = card.yang_cost
+	entry["sha"] = CardText.sha_line(card)
+	entry["faction"] = card.faction
+	entry["factionName"] = CardText.faction_name(card.faction)
+	entry["rules"] = CardText.describe_card(card)
+	entry["affordable"] = affordable
+	return entry
 
 
 static func _hand(state: CombatState) -> Array:
@@ -109,16 +136,8 @@ static func _hand(state: CombatState) -> Array:
 		var card: CardData = state.deck.hand[i]
 		if card == null:
 			continue
-		var entry: Dictionary = {}
-		entry["index"] = i
-		entry["name"] = card.card_name
-		entry["cost"] = card.yang_cost
-		entry["sha"] = CardText.sha_line(card)
-		entry["faction"] = card.faction
-		entry["factionName"] = CardText.faction_name(card.faction)
-		entry["rules"] = CardText.describe_card(card)
-		entry["affordable"] = playable and state.yang_qi >= card.yang_cost
-		cards.append(entry)
+		var affordable: bool = playable and state.yang_qi >= card.yang_cost
+		cards.append(card_view(card, i, affordable))
 	return cards
 
 

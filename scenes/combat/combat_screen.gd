@@ -1,10 +1,10 @@
 class_name CombatScreen
 extends Control
 
-## Opens the HTML fight UI. Rules stay on CombatHost / CombatState.
+## Opens the HTML fight UI. Rules stay on RunSession / CombatState.
 ## Godot WRY embeds the page when WebKit is available; otherwise a browser does.
 
-var host: CombatHost = null
+var host: RunSession = null
 var presentation_url: String = ""
 
 var _http: CombatHttp = null
@@ -13,7 +13,7 @@ var _push_wait: float = 0.0
 
 
 func _ready() -> void:
-	host = CombatHost.new()
+	host = RunSession.new()
 	host.start_fight(1)
 	if _headless():
 		return
@@ -38,6 +38,15 @@ func end_player_turn() -> bool:
 	return ended
 
 
+func choose_reward(index: int) -> bool:
+	if host == null:
+		push_error("CombatScreen: no host")
+		return false
+	var chosen: bool = host.choose_reward(index)
+	_push_view()
+	return chosen
+
+
 func restart_fight() -> void:
 	if host == null:
 		return
@@ -52,6 +61,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var key_event: InputEventKey = event as InputEventKey
 	if not key_event.pressed or key_event.echo:
+		return
+	if host != null and host.run_phase == RunSession.PHASE_REWARD:
+		if key_event.keycode == KEY_R:
+			restart_fight()
+		elif key_event.keycode >= KEY_1 and key_event.keycode <= KEY_3:
+			var offer_index: int = int(key_event.keycode) - int(KEY_1)
+			choose_reward(offer_index)
 		return
 	if key_event.keycode == KEY_ENTER or key_event.keycode == KEY_SPACE:
 		end_player_turn()

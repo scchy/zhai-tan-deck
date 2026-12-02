@@ -8,7 +8,7 @@
 
 用浏览器打开 `ui/combat/index.html` 可看战斗画面的预览静帧（不跑规则）。
 
-Godot 4.3 按 F5 会开始真正的对局。装了 WebKitGTK 4.1 时，HTML 嵌在窗口里（插件 [Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。否则会在浏览器打开本机页面，规则仍由 Godot 计算。`1`–`9` 出牌，空格结束回合，`R` 再战。界面约束见 [docs/combat-ui.md](docs/combat-ui.md)。
+Godot 4.3 按 F5 会开始真正的对局：先打纸扎童子，赢了从三张符里选一张加入牌组，再打石敢当。装了 WebKitGTK 4.1 时，HTML 嵌在窗口里（插件 [Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。否则会在浏览器打开本机页面，规则仍由 Godot 计算。`1`–`9` 出牌，空格结束回合，奖励时 `1`–`3` 择符，`R` 从头再来。界面约束见 [docs/combat-ui.md](docs/combat-ui.md)。
 
 ```bash
 # 单元测试（需先安装 Godot 4.x 与 GUT 插件）
