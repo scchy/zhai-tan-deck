@@ -38,4 +38,4 @@ description: Layout and art rules for the 纸符志 playable combat screen. Use 
 
 禁止：阴郁恐怖、月份牌美女主角、符咒店或纸人夜景、Q 版纸孩、写实油画、以工笔或丰子恺为主、乱码假汉字、抄别的游戏的角色或素材。
 
-图案里不画汉字。界面文字用仓内的 Noto Sans SC 子集（`assets/fonts/ZhaiTanText-Regular.ttf`）。缺字时只扩展子集，并保留 OFL 署名。煞气二字不得写成别字。
+图案里不画汉字。界面字体只在 `ui/combat/combat.css`，约定见 [AGENTS.md](../../../AGENTS.md) 第 7 节：标题用霞鹜文楷 Medium（`ZhaiTan Title`），牌名与人名用霞鹜文楷 Regular（`ZhaiTan Name`），正文用思源黑体 Regular（`ZhaiTan Text`），气血、阳气、香火和伤害数字用思源黑体 Medium（`ZhaiTan Num`）。文件与 OFL 署名叫 `assets/fonts/NOTICE.txt`。缺字时只扩展对应子集。不要改成圆体、漫画体、系统默认字体，也不要用篆书或假印章。煞气二字不得写成别字。

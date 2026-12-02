@@ -37,3 +37,14 @@
 不要：阴郁电影恐怖、月份牌美女当主角、符咒店或纸人夜戏、写实油画、以工笔或丰子恺为主风格、乱码假汉字、概念图里的假界面、抄杀戮尖塔或其他游戏的角色与素材。
 
 画面上的汉字只用字体排印。图案里不写字，避免假汉字。
+
+## 字体
+
+字体只在 `ui/combat/combat.css`。约定以 [AGENTS.md](../AGENTS.md) 第 7 节为准，文件与许可见 [assets/fonts/NOTICE.txt](../assets/fonts/NOTICE.txt)。
+
+- 标题、结算句、大按钮用 `ZhaiTan Title`（霞鹜文楷 Medium）。
+- 牌名、人名、路牌名用 `ZhaiTan Name`（霞鹜文楷 Regular）。
+- 正文、规则、记录用 `ZhaiTan Text`（思源黑体 Regular）。
+- 气血、阳气、煞气、香火、费用和意图数字用 `ZhaiTan Num`（思源黑体 Medium，等宽数字）。
+
+不要改成圆体、漫画体或系统默认界面字体，也不要用篆书或假印章当装饰。

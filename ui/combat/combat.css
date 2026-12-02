@@ -1,6 +1,32 @@
 @font-face {
-  font-family: "ZhaiTan";
+  font-family: "ZhaiTan Text";
   src: url("../../assets/fonts/ZhaiTanText-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZhaiTan Num";
+  src: url("../../assets/fonts/ZhaiTanNum-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZhaiTan Title";
+  src: url("../../assets/fonts/ZhaiTanTitle-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZhaiTan Name";
+  src: url("../../assets/fonts/ZhaiTanName-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -23,10 +49,50 @@ html, body {
   height: 100%;
   background: #1d3f5c;
   color: var(--ink);
-  font-family: "ZhaiTan", "Noto Sans SC", sans-serif;
+  font-family: "ZhaiTan Text", "Noto Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 button, p, h1, h2, span { font-family: inherit; }
+
+h1,
+#result-text,
+.reward-board h2,
+.shop-board h2,
+.event-board h2,
+#end-turn,
+#restart,
+.shop-actions button {
+  font-family: "ZhaiTan Title", "ZhaiTan Text", serif;
+  font-weight: 500;
+}
+
+#player-name,
+#enemy-name,
+.card .name,
+.road-name,
+.event-choice .name {
+  font-family: "ZhaiTan Name", "ZhaiTan Text", serif;
+  font-weight: 400;
+}
+
+.gem,
+#intent-value,
+.hp span,
+#sha-caption,
+#yang-caption,
+.pile,
+#incense,
+#road-hp,
+#turn,
+#encounter,
+.price,
+.road-key,
+.sha-tag {
+  font-family: "ZhaiTan Num", "ZhaiTan Text", sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+}
 
 #app {
   position: relative;

@@ -72,3 +72,22 @@ godot --headless -s res://tools/sim_bot.gd -- --runs=100
 ## 6. Git 提交规范
 - 采用 Conventional Commits：`feat:`、`fix:`、`refactor:`、`test:`、`chore:`、`data:`（仅改 JSON 数值/文本时使用 `data:`）。
 - 每次提交只做一件事，保持小步快跑。
+
+## 7. 表现层字体
+字体只属于 HTML 表现层（`ui/combat/combat.css`）。`scripts/combat/` 与 `scripts/effects/` 不加载、不测量字体。换字不得改布局、快捷键或战斗规则。
+
+字文件在 `assets/fonts/`，许可说明在 `assets/fonts/NOTICE.txt`，SIL OFL 1.1 全文在 `assets/fonts/OFL.txt`。四份都是子集，家族名改为 ZhaiTan，不得改回上游保留名（霞鹜 / LXGW / Source）。
+
+| 场合 | `font-family` | 文件 |
+| --- | --- | --- |
+| 标题、结算句、大按钮（纸符志、择一纸符、香烛铺、井台、结束回合） | `ZhaiTan Title` | `ZhaiTanTitle-Medium.ttf`（霞鹜文楷 Medium） |
+| 牌名、人名、路牌名 | `ZhaiTan Name` | `ZhaiTanName-Regular.ttf`（霞鹜文楷 Regular） |
+| 正文、规则、战斗记录、小标签 | `ZhaiTan Text` | `ZhaiTanText-Regular.ttf`（思源黑体 / Noto Sans SC 400） |
+| 气血、阳气、煞气、香火、费用、意图数字 | `ZhaiTan Num` | `ZhaiTanNum-Medium.ttf`（思源黑体 500，等宽数字） |
+
+约定：
+- 标题和牌名用楷书，取木版年画的书写感。正文和数字用黑体，保证规则与数值可读。
+- 数字用 `font-variant-numeric: tabular-nums lining-nums`。不要把气血、阳气、香火、伤害数字改成楷书。
+- 新增界面文案时，把用到的字补进上述子集，避免缺字落到系统字体。
+- 不要用系统默认界面字体当正式方案，不要用圆体、漫画体、幼圆。不要用篆书、乱码假汉字或假印章当装饰。
+- 只接受 OFL 或同等可再分发的许可，并写进 `NOTICE.txt`。
