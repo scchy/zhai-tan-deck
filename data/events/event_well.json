@@ -1,0 +1,28 @@
+{
+  "id": "event_well",
+  "name": "井台",
+  "text": "井沿上坐着个卖茶的。井水很亮，他问你要不要打一桶。",
+  "choices": [
+    {
+      "label": "投一炷香",
+      "text": "花 6 香火\n气血回复 10",
+      "effects": [
+        { "type": "incense", "value": -6 },
+        { "type": "heal", "value": 10 }
+      ]
+    },
+    {
+      "label": "打一桶上来",
+      "text": "磕伤 5 点\n得 10 香火",
+      "effects": [
+        { "type": "damage", "value": 5 },
+        { "type": "incense", "value": 10 }
+      ]
+    },
+    {
+      "label": "沿路走",
+      "text": "什么也不做。",
+      "effects": []
+    }
+  ]
+}

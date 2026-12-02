@@ -1,0 +1,8 @@
+{
+  "id": "enemy_shigandang",
+  "name": "石敢当",
+  "max_hp": 46,
+  "attack_damage": 9,
+  "defend_block": 8,
+  "intent_pattern": ["defend", "attack", "attack"]
+}

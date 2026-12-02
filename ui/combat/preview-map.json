@@ -1,0 +1,180 @@
+{
+	"deckSize": 13,
+	"discardCount": 0,
+	"drawCount": 0,
+	"encounter": 0,
+	"encounterCount": 3,
+	"enemy": {
+
+	},
+	"event": {
+		"choices": [],
+		"text": "",
+		"title": ""
+	},
+	"hand": [],
+	"incense": 20,
+	"log": [
+		"站在纸巷口"
+	],
+	"map": {
+		"edges": [
+			{
+				"from": "gate",
+				"to": "doll"
+			},
+			{
+				"from": "gate",
+				"to": "shop"
+			},
+			{
+				"from": "doll",
+				"to": "well"
+			},
+			{
+				"from": "shop",
+				"to": "niche"
+			},
+			{
+				"from": "well",
+				"to": "horse"
+			},
+			{
+				"from": "niche",
+				"to": "horse"
+			},
+			{
+				"from": "horse",
+				"to": "stall"
+			},
+			{
+				"from": "stall",
+				"to": "stone"
+			},
+			{
+				"from": "stone",
+				"to": "end"
+			}
+		],
+		"nodes": [
+			{
+				"column": 0,
+				"enemyName": "",
+				"id": "gate",
+				"incense": 0,
+				"key": 0,
+				"kind": "start",
+				"name": "巷口",
+				"row": 1,
+				"state": "current"
+			},
+			{
+				"column": 1,
+				"enemyName": "纸扎童子",
+				"id": "doll",
+				"incense": 12,
+				"key": 1,
+				"kind": "combat",
+				"name": "纸扎巷",
+				"row": 0,
+				"state": "open"
+			},
+			{
+				"column": 1,
+				"enemyName": "",
+				"id": "shop",
+				"incense": 0,
+				"key": 2,
+				"kind": "shop",
+				"name": "香烛铺",
+				"row": 2,
+				"state": "open"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
+				"id": "well",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "井台",
+				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
+				"id": "niche",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "土地龛",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 3,
+				"enemyName": "纸马",
+				"id": "horse",
+				"incense": 16,
+				"key": 0,
+				"kind": "combat",
+				"name": "纸马桥",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 4,
+				"enemyName": "",
+				"id": "stall",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "纸铺",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 5,
+				"enemyName": "石敢当",
+				"id": "stone",
+				"incense": 22,
+				"key": 0,
+				"kind": "combat",
+				"name": "石坊",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 6,
+				"enemyName": "",
+				"id": "end",
+				"incense": 0,
+				"key": 0,
+				"kind": "end",
+				"name": "出巷",
+				"row": 1,
+				"state": "locked"
+			}
+		]
+	},
+	"offers": [],
+	"phase": "",
+	"player": {
+
+	},
+	"playerHp": 48,
+	"playerMaxHp": 48,
+	"preview": true,
+	"result": "",
+	"roadName": "纸巷",
+	"runPhase": "map",
+	"shop": {
+		"deck": [],
+		"removeCost": 10,
+		"removed": false,
+		"title": "",
+		"wares": []
+	},
+	"turn": 0
+}

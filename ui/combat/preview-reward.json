@@ -1,0 +1,76 @@
+{
+	"deckSize": 13,
+	"discardCount": 5,
+	"drawCount": 8,
+	"encounter": 1,
+	"encounterCount": 2,
+	"enemy": {
+		"block": 0,
+		"hp": 0,
+		"id": "enemy_paper_doll",
+		"intent": "attack",
+		"intentValue": 7,
+		"maxHp": 30,
+		"name": "纸扎童子",
+		"statuses": []
+	},
+	"hand": [],
+	"log": [
+		"第 1 场 纸扎童子",
+		"这一场赢了，择一纸符"
+	],
+	"offers": [
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "paper",
+			"factionName": "纸扎",
+			"id": "card_sacrifice_paper",
+			"index": 0,
+			"name": "焚纸引火",
+			"rules": "焚纸 1\n伤害 9",
+			"sha": ""
+		},
+		{
+			"affordable": true,
+			"cost": 0,
+			"faction": "folk",
+			"factionName": "民俗",
+			"id": "card_burn_incense",
+			"index": 1,
+			"name": "焚香",
+			"rules": "煞气 +2",
+			"sha": ""
+		},
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "paper",
+			"factionName": "纸扎",
+			"id": "card_summon_doll",
+			"index": 2,
+			"name": "剪纸人",
+			"rules": "召来纸人",
+			"sha": "煞+1"
+		}
+	],
+	"phase": "ended",
+	"player": {
+		"block": 0,
+		"deity": "",
+		"hp": 48,
+		"maxHp": 48,
+		"name": "旅人",
+		"papers": 0,
+		"sha": 0,
+		"shaCaption": "煞气 0/10",
+		"shaMax": 10,
+		"statuses": [],
+		"yang": 3,
+		"yangMax": 3
+	},
+	"preview": true,
+	"result": "",
+	"runPhase": "reward",
+	"turn": 1
+}

@@ -1,0 +1,364 @@
+{
+	"deckSize": 13,
+	"discardCount": 0,
+	"drawCount": 0,
+	"encounter": 0,
+	"encounterCount": 3,
+	"enemy": {
+
+	},
+	"event": {
+		"choices": [],
+		"text": "",
+		"title": ""
+	},
+	"hand": [],
+	"incense": 20,
+	"log": [
+		"进了香烛铺"
+	],
+	"map": {
+		"edges": [
+			{
+				"from": "gate",
+				"to": "doll"
+			},
+			{
+				"from": "gate",
+				"to": "shop"
+			},
+			{
+				"from": "doll",
+				"to": "well"
+			},
+			{
+				"from": "shop",
+				"to": "niche"
+			},
+			{
+				"from": "well",
+				"to": "horse"
+			},
+			{
+				"from": "niche",
+				"to": "horse"
+			},
+			{
+				"from": "horse",
+				"to": "stall"
+			},
+			{
+				"from": "stall",
+				"to": "stone"
+			},
+			{
+				"from": "stone",
+				"to": "end"
+			}
+		],
+		"nodes": [
+			{
+				"column": 0,
+				"enemyName": "",
+				"id": "gate",
+				"incense": 0,
+				"key": 0,
+				"kind": "start",
+				"name": "巷口",
+				"row": 1,
+				"state": "cleared"
+			},
+			{
+				"column": 1,
+				"enemyName": "纸扎童子",
+				"id": "doll",
+				"incense": 12,
+				"key": 0,
+				"kind": "combat",
+				"name": "纸扎巷",
+				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 1,
+				"enemyName": "",
+				"id": "shop",
+				"incense": 0,
+				"key": 0,
+				"kind": "shop",
+				"name": "香烛铺",
+				"row": 2,
+				"state": "current"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
+				"id": "well",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "井台",
+				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
+				"id": "niche",
+				"incense": 0,
+				"key": 1,
+				"kind": "event",
+				"name": "土地龛",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 3,
+				"enemyName": "纸马",
+				"id": "horse",
+				"incense": 16,
+				"key": 0,
+				"kind": "combat",
+				"name": "纸马桥",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 4,
+				"enemyName": "",
+				"id": "stall",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "纸铺",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 5,
+				"enemyName": "石敢当",
+				"id": "stone",
+				"incense": 22,
+				"key": 0,
+				"kind": "combat",
+				"name": "石坊",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 6,
+				"enemyName": "",
+				"id": "end",
+				"incense": 0,
+				"key": 0,
+				"kind": "end",
+				"name": "出巷",
+				"row": 1,
+				"state": "locked"
+			}
+		]
+	},
+	"offers": [],
+	"phase": "",
+	"player": {
+
+	},
+	"playerHp": 48,
+	"playerMaxHp": 48,
+	"preview": true,
+	"result": "",
+	"roadName": "纸巷",
+	"runPhase": "shop",
+	"shop": {
+		"deck": [
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_fire_talisman",
+				"index": 0,
+				"name": "朱砂火符",
+				"rules": "伤害 6\n灼烧 2",
+				"sha": "煞+1"
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_fire_talisman",
+				"index": 1,
+				"name": "朱砂火符",
+				"rules": "伤害 6\n灼烧 2",
+				"sha": "煞+1"
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_fire_talisman",
+				"index": 2,
+				"name": "朱砂火符",
+				"rules": "伤害 6\n灼烧 2",
+				"sha": "煞+1"
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_fire_talisman",
+				"index": 3,
+				"name": "朱砂火符",
+				"rules": "伤害 6\n灼烧 2",
+				"sha": "煞+1"
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_yellow_paper_armor",
+				"index": 4,
+				"name": "黄纸甲",
+				"rules": "护体 7",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_yellow_paper_armor",
+				"index": 5,
+				"name": "黄纸甲",
+				"rules": "护体 7",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_yellow_paper_armor",
+				"index": 6,
+				"name": "黄纸甲",
+				"rules": "护体 7",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "folk",
+				"factionName": "民俗",
+				"id": "card_draw_lots",
+				"index": 7,
+				"name": "抽神签",
+				"rules": "抽 2 张",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "folk",
+				"factionName": "民俗",
+				"id": "card_draw_lots",
+				"index": 8,
+				"name": "抽神签",
+				"rules": "抽 2 张",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 0,
+				"faction": "folk",
+				"factionName": "民俗",
+				"id": "card_burn_incense",
+				"index": 9,
+				"name": "焚香",
+				"rules": "煞气 +2",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_summon_doll",
+				"index": 10,
+				"name": "剪纸人",
+				"rules": "召来纸人",
+				"sha": "煞+1"
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_sacrifice_paper",
+				"index": 11,
+				"name": "焚纸引火",
+				"rules": "焚纸 1\n伤害 9",
+				"sha": ""
+			},
+			{
+				"affordable": true,
+				"cost": 2,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_invite_wulei",
+				"index": 12,
+				"name": "请五雷",
+				"rules": "请五雷\n伤害 12",
+				"sha": "煞+2"
+			}
+		],
+		"removeCost": 10,
+		"removed": false,
+		"title": "香烛铺",
+		"wares": [
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "paper",
+				"factionName": "纸扎",
+				"id": "card_sacrifice_paper",
+				"index": 0,
+				"name": "焚纸引火",
+				"price": 14,
+				"rules": "焚纸 1\n伤害 9",
+				"sha": "",
+				"sold": false
+			},
+			{
+				"affordable": true,
+				"cost": 2,
+				"faction": "wulei",
+				"factionName": "五雷",
+				"id": "card_invite_wulei",
+				"index": 1,
+				"name": "请五雷",
+				"price": 20,
+				"rules": "请五雷\n伤害 12",
+				"sha": "煞+2",
+				"sold": false
+			},
+			{
+				"affordable": true,
+				"cost": 1,
+				"faction": "folk",
+				"factionName": "民俗",
+				"id": "card_draw_lots",
+				"index": 2,
+				"name": "抽神签",
+				"price": 14,
+				"rules": "抽 2 张",
+				"sha": "",
+				"sold": false
+			}
+		]
+	},
+	"turn": 0
+}

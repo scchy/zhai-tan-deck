@@ -1,0 +1,97 @@
+{
+	"deckSize": 14,
+	"discardCount": 0,
+	"drawCount": 9,
+	"encounter": 2,
+	"encounterCount": 2,
+	"enemy": {
+		"block": 0,
+		"hp": 46,
+		"id": "enemy_shigandang",
+		"intent": "defend",
+		"intentValue": 8,
+		"maxHp": 46,
+		"name": "石敢当",
+		"statuses": []
+	},
+	"hand": [
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "wulei",
+			"factionName": "五雷",
+			"id": "card_fire_talisman",
+			"index": 0,
+			"name": "朱砂火符",
+			"rules": "伤害 6\n灼烧 2",
+			"sha": "煞+1"
+		},
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "paper",
+			"factionName": "纸扎",
+			"id": "card_sacrifice_paper",
+			"index": 1,
+			"name": "焚纸引火",
+			"rules": "焚纸 1\n伤害 9",
+			"sha": ""
+		},
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "paper",
+			"factionName": "纸扎",
+			"id": "card_yellow_paper_armor",
+			"index": 2,
+			"name": "黄纸甲",
+			"rules": "护体 7",
+			"sha": ""
+		},
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "wulei",
+			"factionName": "五雷",
+			"id": "card_fire_talisman",
+			"index": 3,
+			"name": "朱砂火符",
+			"rules": "伤害 6\n灼烧 2",
+			"sha": "煞+1"
+		},
+		{
+			"affordable": true,
+			"cost": 1,
+			"faction": "paper",
+			"factionName": "纸扎",
+			"id": "card_yellow_paper_armor",
+			"index": 4,
+			"name": "黄纸甲",
+			"rules": "护体 7",
+			"sha": ""
+		}
+	],
+	"log": [
+		"第 2 场 石敢当"
+	],
+	"offers": [],
+	"phase": "player",
+	"player": {
+		"block": 0,
+		"deity": "",
+		"hp": 48,
+		"maxHp": 48,
+		"name": "旅人",
+		"papers": 0,
+		"sha": 0,
+		"shaCaption": "煞气 0/10",
+		"shaMax": 10,
+		"statuses": [],
+		"yang": 3,
+		"yangMax": 3
+	},
+	"preview": true,
+	"result": "",
+	"runPhase": "fight",
+	"turn": 1
+}

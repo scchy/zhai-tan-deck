@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>纸符志</title>
+  <link rel="stylesheet" href="combat.css" />
+</head>
+<body>
+  <div id="app">
+    <img class="stage" src="assets/courtyard.jpg" alt="" />
+    <div class="stage-mist" aria-hidden="true"></div>
+    <header>
+      <h1>纸符志</h1>
+      <div class="header-meta">
+        <p id="incense">香火 0</p>
+        <p id="road-hp">气血 48</p>
+        <p id="encounter">第 1 场</p>
+        <p id="turn">第 1 回合</p>
+      </div>
+    </header>
+    <aside id="ticker" class="ticker"></aside>
+    <p id="preview-note" class="preview-note" hidden>浏览器预览。出牌与煞气的规则只在 Godot 里计算。</p>
+
+    <section class="fighter player">
+      <div class="sha-wrap">
+        <svg class="sha-finial" viewBox="0 0 64 36" aria-hidden="true">
+          <path d="M8 30 C8 12 24 4 32 4 C40 4 56 12 56 30" fill="#8e241c" stroke="#e6b34a" stroke-width="3"/>
+          <circle cx="32" cy="16" r="5" fill="#e6b34a"/>
+        </svg>
+        <div id="sha-track" class="sha-track"></div>
+        <p id="sha-caption">煞气 0/10</p>
+      </div>
+      <img class="portrait" src="assets/traveler.png" alt="旅人" />
+      <img class="ink-floor" src="assets/ink-pool.svg" alt="" />
+      <div class="plate">
+        <h2 id="player-name">旅人</h2>
+        <div class="hp">
+          <div id="player-hp-fill" class="hp-fill mineral"></div>
+          <span id="player-hp">48/48</span>
+        </div>
+        <p class="block" id="player-block">护体 0</p>
+        <p class="statuses" id="player-status"></p>
+        <p class="papers" id="papers"></p>
+      </div>
+    </section>
+
+    <section class="fighter enemy">
+      <div class="intent" id="intent">
+        <img id="intent-icon" src="assets/intent-attack.svg" alt="" />
+        <span id="intent-value">0</span>
+      </div>
+      <img class="portrait" src="assets/paper_doll.png" alt="纸扎童子" />
+      <img class="ink-floor ink-floor-enemy" src="assets/ink-pool.svg" alt="" />
+      <div class="plate enemy-plate">
+        <h2 id="enemy-name">纸扎童子</h2>
+        <div class="hp">
+          <div id="enemy-hp-fill" class="hp-fill cinnabar"></div>
+          <span id="enemy-hp">30/30</span>
+        </div>
+        <p class="block" id="enemy-block">护体 0</p>
+        <p class="statuses" id="enemy-status"></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="yang">
+        <div id="yang-beads" class="beads"></div>
+        <p id="yang-caption">阳气 3/3</p>
+      </div>
+      <p id="draw-count" class="pile">牌库 0</p>
+      <div id="hand" class="hand"></div>
+      <p id="discard-count" class="pile">弃牌 0</p>
+      <button id="end-turn" type="button">结束回合</button>
+    </footer>
+
+    <div id="road" class="road" hidden>
+      <svg id="road-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="road-nodes"></div>
+      <p id="road-hint" class="road-hint">亮着的牌子可以走。1–9 选路，R 重开。</p>
+    </div>
+
+    <div id="shop" class="shop" hidden>
+      <div class="shop-board">
+        <h2 id="shop-title">香烛铺</h2>
+        <p id="shop-blurb">香火可以请一张符，或从牌组抽走一张。</p>
+        <div id="shop-wares" class="offer-row"></div>
+        <div id="shop-deck" class="deck-row" hidden></div>
+        <div class="shop-actions">
+          <button id="shop-remove" type="button">抽走一张</button>
+          <button id="shop-leave" type="button">离开</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="event" class="event" hidden>
+      <div class="event-board">
+        <h2 id="event-title">井台</h2>
+        <p id="event-text"></p>
+        <div id="event-choices" class="event-choices"></div>
+      </div>
+    </div>
+
+    <div id="reward" class="reward" hidden>
+      <div class="reward-board">
+        <h2>择一纸符</h2>
+        <p>这一场赢了。选一张加入牌组，再回到巷子里。</p>
+        <div id="offers" class="offer-row"></div>
+      </div>
+    </div>
+
+    <div id="result" class="result" hidden>
+      <div class="result-card">
+        <p id="result-text"></p>
+        <button id="restart" type="button">再战一场</button>
+      </div>
+    </div>
+  </div>
+  <script src="combat.js"></script>
+</body>
+</html>

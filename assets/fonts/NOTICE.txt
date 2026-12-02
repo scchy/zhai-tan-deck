@@ -1,0 +1,17 @@
+界面字体都放在这一目录，只给 `ui/combat/` 的 HTML 使用。规则层不读字体。
+
+四份文件都是子集，名字改成了 ZhaiTan，避免占用上游的保留字体名。子集只含界面里出现的字。
+
+| 文件 | 用途 | 上游 | 字重 |
+| --- | --- | --- | --- |
+| `ZhaiTanTitle-Medium.ttf` | 标题、大按钮 | 霞鹜文楷 Medium 1.530 | 500 |
+| `ZhaiTanName-Regular.ttf` | 牌名、人名、路牌名 | 霞鹜文楷 Regular 1.530 | 400 |
+| `ZhaiTanText-Regular.ttf` | 正文、规则、记录 | Noto Sans SC / 思源黑体 | 400 |
+| `ZhaiTanNum-Medium.ttf` | 气血、阳气、香火、费用、意图数字 | Noto Sans SC / 思源黑体 | 500 |
+
+许可都是 SIL Open Font License 1.1，全文见 `OFL.txt`。
+
+- 霞鹜文楷：Copyright 2021-2026 LXGW，保留字体名「霞鹜」「霞鶩」「落霞孤鹜」「落霞孤鶩」「LXGW」。另含 Copyright 2020 The Klee Project Authors。上游：https://github.com/lxgw/LxgwWenKai
+- 思源黑体：Copyright 2014-2021 Adobe，保留字体名 Source。Source 是 Adobe 在美国及其他国家的商标。上游：https://github.com/notofonts/noto-cjk
+
+不要把这些子集当成可安装的桌面字体再发布。不要改回保留字体名。

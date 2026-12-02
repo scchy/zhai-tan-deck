@@ -1,0 +1,1 @@
+Godot WRY 1.0.2 by DoceAzedo, MIT License. See LICENSE. Linux builds need WebKitGTK 4.1 (libwebkit2gtk-4.1).

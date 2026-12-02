@@ -1,0 +1,8 @@
+Illustrations in assets/ (courtyard, traveler, paper doll) were made for 纸符志.
+They are not taken from another game.
+
+Intent icons and the card frame are original SVG.
+
+The Chinese font is a subset of Noto Sans SC. See res://assets/fonts/OFL.txt.
+Godot embedding uses Godot WRY 1.0.2 (MIT). See res://addons/godot_wry/LICENSE.
+The three-zone layout follows a common deckbuilder HUD pattern. No third-party skin code is included.
