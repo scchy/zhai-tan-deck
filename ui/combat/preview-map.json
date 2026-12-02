@@ -1,0 +1,132 @@
+{
+	"deckSize": 13,
+	"discardCount": 0,
+	"drawCount": 0,
+	"encounter": 0,
+	"encounterCount": 3,
+	"enemy": {
+
+	},
+	"hand": [],
+	"incense": 20,
+	"log": [
+		"站在纸巷口"
+	],
+	"map": {
+		"edges": [
+			{
+				"from": "gate",
+				"to": "doll"
+			},
+			{
+				"from": "gate",
+				"to": "shop"
+			},
+			{
+				"from": "doll",
+				"to": "horse"
+			},
+			{
+				"from": "shop",
+				"to": "horse"
+			},
+			{
+				"from": "shop",
+				"to": "stone"
+			},
+			{
+				"from": "horse",
+				"to": "stone"
+			},
+			{
+				"from": "stone",
+				"to": "end"
+			}
+		],
+		"nodes": [
+			{
+				"column": 0,
+				"enemyName": "",
+				"id": "gate",
+				"incense": 0,
+				"key": 0,
+				"kind": "start",
+				"name": "巷口",
+				"row": 1,
+				"state": "current"
+			},
+			{
+				"column": 1,
+				"enemyName": "纸扎童子",
+				"id": "doll",
+				"incense": 12,
+				"key": 1,
+				"kind": "combat",
+				"name": "纸扎巷",
+				"row": 0,
+				"state": "open"
+			},
+			{
+				"column": 1,
+				"enemyName": "",
+				"id": "shop",
+				"incense": 0,
+				"key": 2,
+				"kind": "shop",
+				"name": "香烛铺",
+				"row": 2,
+				"state": "open"
+			},
+			{
+				"column": 2,
+				"enemyName": "纸马",
+				"id": "horse",
+				"incense": 16,
+				"key": 0,
+				"kind": "combat",
+				"name": "纸马桥",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 3,
+				"enemyName": "石敢当",
+				"id": "stone",
+				"incense": 22,
+				"key": 0,
+				"kind": "combat",
+				"name": "石坊",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 4,
+				"enemyName": "",
+				"id": "end",
+				"incense": 0,
+				"key": 0,
+				"kind": "end",
+				"name": "出巷",
+				"row": 1,
+				"state": "locked"
+			}
+		]
+	},
+	"offers": [],
+	"phase": "",
+	"player": {
+
+	},
+	"preview": true,
+	"result": "",
+	"roadName": "纸巷",
+	"runPhase": "map",
+	"shop": {
+		"deck": [],
+		"removeCost": 10,
+		"removed": false,
+		"title": "",
+		"wares": []
+	},
+	"turn": 0
+}

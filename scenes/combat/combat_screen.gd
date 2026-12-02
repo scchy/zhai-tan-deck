@@ -10,6 +10,7 @@ var presentation_url: String = ""
 var _http: CombatHttp = null
 var _view: Node = null
 var _push_wait: float = 0.0
+var _shop_removing: bool = false
 
 
 func _ready() -> void:
@@ -62,17 +63,40 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key_event: InputEventKey = event as InputEventKey
 	if not key_event.pressed or key_event.echo:
 		return
-	if host != null and host.run_phase == RunSession.PHASE_REWARD:
-		if key_event.keycode == KEY_R:
-			restart_fight()
-		elif key_event.keycode >= KEY_1 and key_event.keycode <= KEY_3:
+	if host == null:
+		return
+	var phase: String = host.run_phase
+	if key_event.keycode == KEY_R:
+		restart_fight()
+		_shop_removing = false
+		return
+	if phase == RunSession.PHASE_MAP:
+		if key_event.keycode >= KEY_1 and key_event.keycode <= KEY_9:
+			var road_index: int = int(key_event.keycode) - int(KEY_1)
+			_act(host.travel(road_index))
+		return
+	if phase == RunSession.PHASE_SHOP:
+		if key_event.keycode == KEY_X:
+			_shop_removing = not _shop_removing
+		elif key_event.keycode == KEY_ENTER or key_event.keycode == KEY_SPACE:
+			_act(host.leave_shop())
+			_shop_removing = false
+		elif key_event.keycode >= KEY_1 and key_event.keycode <= KEY_9:
+			var shop_index: int = int(key_event.keycode) - int(KEY_1)
+			if _shop_removing:
+				_act(host.remove_deck_card(shop_index))
+			elif key_event.keycode <= KEY_3:
+				_act(host.buy_ware(shop_index))
+		return
+	if phase == RunSession.PHASE_REWARD:
+		if key_event.keycode >= KEY_1 and key_event.keycode <= KEY_3:
 			var offer_index: int = int(key_event.keycode) - int(KEY_1)
 			choose_reward(offer_index)
 		return
+	if phase == RunSession.PHASE_DONE:
+		return
 	if key_event.keycode == KEY_ENTER or key_event.keycode == KEY_SPACE:
 		end_player_turn()
-	elif key_event.keycode == KEY_R:
-		restart_fight()
 	elif key_event.keycode >= KEY_1 and key_event.keycode <= KEY_9:
 		var index: int = int(key_event.keycode) - int(KEY_1)
 		play_hand_index(index)
@@ -153,6 +177,11 @@ func _show_fallback(url: String) -> void:
 	label.add_theme_color_override("font_color", Color("fff6e4"))
 	label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(label)
+
+
+func _act(ok: bool) -> void:
+	if ok:
+		_push_view()
 
 
 func _headless() -> bool:

@@ -1,91 +1,164 @@
 extends GutTest
 
 
-func test_winning_the_doll_opens_a_three_card_reward() -> void:
+func test_run_opens_on_a_branching_map() -> void:
 	var run: RunSession = RunSession.new()
 	assert_true(run.start_fight(1))
-	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(run.incense, 20)
 	assert_eq(run.deck_ids.size(), StarterEncounter.deck_plan().size())
+	var snap: Dictionary = run.snapshot()
+	assert_eq(str(snap["roadName"]), "纸巷")
+	assert_eq(str(snap["result"]), "")
+	assert_eq(_open_index(run, "纸扎巷") >= 0, true)
+	assert_eq(_open_index(run, "香烛铺") >= 0, true)
+	assert_eq(_open_index(run, "石坊"), -1)
+	assert_false(run.play_hand_index(0))
+	assert_false(run.travel(9))
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+
+
+func test_winning_returns_to_the_map_with_incense_and_a_card() -> void:
+	var run: RunSession = RunSession.new()
+	run.start_fight(1)
+	assert_true(run.travel(_open_index(run, "纸扎巷")))
+	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
 	assert_eq(str((run.snapshot()["enemy"] as Dictionary)["name"]), "纸扎童子")
 	_defeat_current_enemy(run)
 	var snap: Dictionary = run.snapshot()
 	assert_eq(str(snap["runPhase"]), RunSession.PHASE_REWARD)
 	assert_eq(str(snap["result"]), "")
+	assert_eq(run.incense, 32)
 	var offers: Array = snap["offers"]
 	assert_eq(offers.size(), RunSession.OFFER_COUNT)
-	var seen: Dictionary = {}
-	for i in offers.size():
-		var offer: Dictionary = offers[i]
-		assert_false(str(offer["name"]).is_empty())
-		assert_false(str(offer["rules"]).is_empty())
-		seen[str(offer["id"])] = true
-	assert_eq(seen.size(), RunSession.OFFER_COUNT)
-
-
-func test_chosen_card_enters_the_second_encounter() -> void:
-	var run: RunSession = RunSession.new()
-	run.start_fight(1)
-	_defeat_current_enemy(run)
-	var offer_id: String = str((run.snapshot()["offers"] as Array)[0]["id"])
+	var offer_id: String = str(offers[0]["id"])
 	var before: int = run.deck_ids.size()
 	assert_true(run.choose_reward(0))
 	assert_eq(run.deck_ids.size(), before + 1)
 	assert_eq(run.deck_ids[run.deck_ids.size() - 1], offer_id)
-	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
-	var snap: Dictionary = run.snapshot()
-	var enemy: Dictionary = snap["enemy"]
-	assert_eq(str(enemy["id"]), "enemy_shigandang")
-	assert_eq(str(enemy["name"]), "石敢当")
-	assert_eq(str(enemy["intent"]), "defend")
-	assert_eq(int(enemy["intentValue"]), 8)
-	assert_eq(int(enemy["maxHp"]), 46)
-	assert_ne(int(enemy["maxHp"]), 30)
-	assert_eq(int(snap["encounter"]), 2)
-	assert_eq(int(snap["deckSize"]), before + 1)
-	assert_true(run.play_hand_index(0))
-	_defeat_current_enemy(run)
-	snap = run.snapshot()
-	assert_eq(str(snap["runPhase"]), RunSession.PHASE_DONE)
-	assert_eq(str(snap["result"]), "victory")
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "纸马桥") >= 0, true)
+	assert_eq(str((run.snapshot()["enemy"] as Dictionary)["id"]), "enemy_paper_doll")
+	assert_false(run.choose_reward(0))
 
 
-func test_defeat_ends_the_run_before_the_second_fight() -> void:
+func test_next_fight_is_the_chosen_node() -> void:
 	var run: RunSession = RunSession.new()
 	run.start_fight(1)
+	_win(run, "纸扎巷")
+	assert_true(run.choose_reward(0))
+	assert_true(run.travel(_open_index(run, "纸马桥")))
+	var enemy: Dictionary = run.snapshot()["enemy"]
+	assert_eq(str(enemy["id"]), "enemy_paper_horse")
+	assert_eq(str(enemy["name"]), "纸马")
+	assert_eq(str(enemy["intent"]), "attack")
+	assert_eq(int(enemy["intentValue"]), 8)
+	assert_eq(int(enemy["maxHp"]), 36)
+
+
+func test_shop_buy_remove_and_leave() -> void:
+	var run: RunSession = RunSession.new()
+	run.start_fight(1)
+	assert_true(run.travel(_open_index(run, "香烛铺")))
+	assert_eq(run.run_phase, RunSession.PHASE_SHOP)
+	var shop: Dictionary = run.snapshot()["shop"]
+	var wares: Array = shop["wares"]
+	assert_eq(wares.size(), RunSession.SHOP_COUNT)
+	var price: int = int(wares[0]["price"])
+	var ware_id: String = str(wares[0]["id"])
+	var before: int = run.deck_ids.size()
+	assert_true(run.buy_ware(0))
+	assert_eq(run.incense, 20 - price)
+	assert_eq(run.deck_ids[run.deck_ids.size() - 1], ware_id)
+	assert_false(run.buy_ware(0))
+	run.incense = 0
+	assert_false(run.buy_ware(1))
+	run.incense = RunSession.REMOVE_COST
+	assert_true(run.remove_deck_card(0))
+	assert_eq(run.deck_ids.size(), before)
+	assert_eq(run.incense, 0)
+	assert_false(run.remove_deck_card(0))
+	assert_true(run.leave_shop())
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "纸马桥") >= 0, true)
+	assert_eq(_open_index(run, "石坊") >= 0, true)
+	assert_false(run.buy_ware(0))
+	assert_false(run.leave_shop())
+
+
+func test_defeat_ends_the_run() -> void:
+	var run: RunSession = RunSession.new()
+	run.start_fight(1)
+	assert_true(run.travel(0))
 	run.state.player.hp = 0
 	assert_true(run.end_player_turn())
 	var snap: Dictionary = run.snapshot()
 	assert_eq(str(snap["runPhase"]), RunSession.PHASE_DONE)
 	assert_eq(str(snap["result"]), "defeat")
-	assert_eq((snap["offers"] as Array).size(), 0)
-	assert_eq(str((snap["enemy"] as Dictionary)["id"]), "enemy_paper_doll")
 	assert_false(run.choose_reward(0))
+	assert_false(run.travel(0))
 
 
-func test_restart_returns_to_the_first_fight() -> void:
+func test_last_node_is_a_victory_and_restart_resets() -> void:
 	var run: RunSession = RunSession.new()
 	run.start_fight(1)
-	_defeat_current_enemy(run)
-	assert_true(run.choose_reward(0))
-	run.restart_fight()
+	_win(run, "纸扎巷")
+	assert_true(run.choose_reward(1))
+	_win(run, "纸马桥")
+	assert_true(run.choose_reward(1))
+	_win(run, "石坊")
+	assert_true(run.choose_reward(1))
+	assert_eq(run.incense, 70)
+	assert_true(run.travel(_open_index(run, "出巷")))
 	var snap: Dictionary = run.snapshot()
-	assert_eq(str(snap["runPhase"]), RunSession.PHASE_FIGHT)
-	assert_eq(str((snap["enemy"] as Dictionary)["name"]), "纸扎童子")
+	assert_eq(str(snap["runPhase"]), RunSession.PHASE_DONE)
+	assert_eq(str(snap["result"]), "victory")
+	run.restart_fight()
+	snap = run.snapshot()
+	assert_eq(str(snap["runPhase"]), RunSession.PHASE_MAP)
+	assert_eq(int(snap["incense"]), 20)
 	assert_eq(int(snap["deckSize"]), StarterEncounter.deck_plan().size())
-	assert_eq(int(snap["encounter"]), 1)
+	assert_eq(_open_index(run, "纸扎巷") >= 0, true)
 
 
-func test_reward_command_rejects_a_bad_index() -> void:
+func test_bad_commands_do_not_move_the_run() -> void:
 	var run: RunSession = RunSession.new()
 	run.start_fight(1)
+	run.apply_command("{\"cmd\":\"dance\"}")
+	run.apply_command("{\"cmd\":\"buy\",\"index\":0}")
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(run.incense, 20)
+	run.apply_command("{\"cmd\":\"travel\",\"index\":1}")
+	assert_eq(run.run_phase, RunSession.PHASE_SHOP)
+
+
+func test_unknown_node_kind_is_rejected() -> void:
+	var road: RoadAct = RoadAct.new()
+	var data: Dictionary = {
+		"id": "bad",
+		"name": "坏路",
+		"incense_start": 0,
+		"nodes": [
+			{"id": "only", "name": "事件", "kind": "event", "column": 0, "row": 0, "next": []},
+		],
+	}
+	assert_false(road.load_from_dict(data, "test road"))
+
+
+func _win(run: RunSession, node_name: String) -> void:
+	assert_true(run.travel(_open_index(run, node_name)))
 	_defeat_current_enemy(run)
-	run.apply_command("{\"cmd\":\"choose\",\"index\":9}")
-	assert_eq(run.run_phase, RunSession.PHASE_REWARD)
-	run.apply_command("{\"cmd\":\"choose\",\"index\":1}")
-	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
-	assert_eq(str((run.snapshot()["enemy"] as Dictionary)["id"]), "enemy_shigandang")
 
 
 func _defeat_current_enemy(run: RunSession) -> void:
 	run.state.enemies[0].hp = 0
 	assert_true(run.end_player_turn())
+
+
+func _open_index(run: RunSession, node_name: String) -> int:
+	var nodes: Array = (run.snapshot()["map"] as Dictionary)["nodes"]
+	for i in nodes.size():
+		var node: Dictionary = nodes[i]
+		if str(node["name"]) == node_name and str(node["state"]) == "open":
+			return int(node["key"]) - 1
+	return -1

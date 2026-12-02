@@ -569,6 +569,209 @@ footer > * { pointer-events: auto; }
   white-space: pre-line;
 }
 
+#app.mode-map .fighter,
+#app.mode-map footer,
+#app.mode-map .ticker,
+#app.mode-shop .fighter,
+#app.mode-shop footer,
+#app.mode-shop .ticker {
+  display: none;
+}
+
+.road[hidden],
+.shop[hidden],
+.deck-row[hidden] {
+  display: none;
+}
+
+.road {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+#road-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#road-lines path {
+  fill: none;
+  stroke: #24180f;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.road-hint {
+  position: absolute;
+  top: 74px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  color: var(--ink);
+  text-shadow: 0 1px 0 var(--paper);
+}
+
+.road-node {
+  position: absolute;
+  width: 148px;
+  height: 198px;
+  margin: 0;
+  padding: 34px 14px 16px;
+  border: 0;
+  background: url("assets/card-frame.svg") center / 100% 100% no-repeat;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+.road-node:disabled { cursor: default; }
+
+.road-node.state-locked { filter: grayscale(0.35) brightness(0.86); }
+
+.road-node.state-cleared { opacity: 0.78; }
+
+.road-node.state-open {
+  filter: drop-shadow(0 0 12px rgba(199, 62, 50, 0.65));
+}
+
+.road-node.state-current {
+  filter: drop-shadow(0 0 14px rgba(230, 179, 74, 0.9));
+}
+
+.road-key {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--cinnabar);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.road-kind,
+.road-name,
+.road-detail,
+.road-seal {
+  display: block;
+}
+
+.road-kind {
+  color: var(--cinnabar);
+  font-size: 15px;
+}
+
+.road-name {
+  margin-top: 10px;
+  font-size: 28px;
+}
+
+.road-detail {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.road-seal {
+  position: absolute;
+  right: 16px;
+  bottom: 24px;
+  padding: 0 5px;
+  border: 2px solid var(--cinnabar);
+  color: var(--cinnabar);
+  font-size: 18px;
+}
+
+.shop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: rgba(29, 63, 92, 0.28);
+}
+
+.shop-board {
+  width: min(980px, 94vw);
+  padding: 28px 24px 24px;
+  text-align: center;
+  background: rgba(255, 246, 228, 0.96);
+  border: 3px solid var(--cinnabar);
+  box-shadow: inset 0 0 0 6px var(--gold);
+}
+
+.shop-board h2 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.shop-board p {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.ware {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.price {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.deck-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 920px;
+  margin: 16px auto 0;
+}
+
+.deck-row .card,
+.deck-row .card:hover,
+.deck-row .card:focus-visible {
+  width: 112px;
+  height: 156px;
+  margin: 0;
+  padding: 34px 8px 10px;
+  transform: none;
+}
+
+.shop-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.shop-actions button {
+  min-width: 180px;
+  height: 56px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(#d24b3c, #9d261e);
+  color: var(--paper);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.shop-actions button:disabled {
+  background: #c8b48a;
+  color: var(--ink);
+  cursor: default;
+}
+
 @media (max-width: 1100px) {
   .portrait { height: 42vh; }
   .fighter { bottom: 210px; }

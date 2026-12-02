@@ -30,6 +30,8 @@ func test_screen_boots_without_a_webview() -> void:
 	var screen: CombatScreen = packed.instantiate() as CombatScreen
 	add_child(screen)
 	assert_not_null(screen.host)
+	assert_eq(screen.host.run_phase, RunSession.PHASE_MAP)
+	assert_true(screen.host.travel(0))
 	assert_eq(str((screen.host.snapshot()["enemy"] as Dictionary)["name"]), "纸扎童子")
 	assert_true(screen.play_hand_index(0))
 	screen.free()

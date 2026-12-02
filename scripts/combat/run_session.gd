@@ -1,42 +1,71 @@
 class_name RunSession
 extends CombatPresenter
 
-## Two-fight run: 纸扎童子, one card reward, then 石敢当.
-## CombatState still resolves every card. This only orders the encounters.
+## One short run on a hand-authored road: fights, one shop, then the lane's end.
+## CombatState still resolves every card. Choosing a reward returns to the map.
 
 const LOG_LIMIT: int = 3
 const OFFER_COUNT: int = 3
+const SHOP_COUNT: int = 3
+const REMOVE_COST: int = 10
+const PRICE_BASE: int = 8
+const PRICE_STEP: int = 6
+const ACT_PATH: String = "res://data/run/act_lane.json"
+
+const PHASE_MAP: String = "map"
+const PHASE_SHOP: String = "shop"
 const PHASE_FIGHT: String = "fight"
 const PHASE_REWARD: String = "reward"
 const PHASE_DONE: String = "done"
 
-const ENCOUNTERS: Array[String] = [
-	"res://data/enemies/enemy_paper_doll.json",
-	"res://data/enemies/enemy_shigandang.json",
-]
-
 var state: CombatState = null
 var log_lines: Array[String] = []
 var deck_ids: Array[String] = []
-var encounter_index: int = 0
-var run_phase: String = PHASE_FIGHT
+var incense: int = 0
+var run_phase: String = PHASE_MAP
 var run_result: String = ""
 var offers: Array[CardData] = []
+var wares: Array[CardData] = []
 
+var _road: RoadAct = null
 var _catalog: CardDB = null
 var _serial: int = 1
+var _current_id: String = ""
+var _cleared: Array[String] = []
+var _fights_done: int = 0
+var _sold: Array[bool] = []
+var _removed_here: bool = false
 
 
 func start_fight(rng_seed: int = 1) -> bool:
 	_serial = rng_seed
 	if _serial <= 0:
 		_serial = 1
+	var loaded: RoadAct = RoadAct.new()
+	if not loaded.load_from_path(ACT_PATH):
+		push_error("RunSession: road did not load")
+		return false
+	_road = loaded
 	deck_ids = StarterEncounter.deck_plan()
-	encounter_index = 0
+	incense = _road.incense_start
+	_current_id = _road.start_id()
+	_cleared = []
+	_fights_done = 0
 	run_result = ""
 	offers = []
+	wares = []
+	_sold = []
+	_removed_here = false
 	log_lines.clear()
-	return _begin_encounter()
+	if state != null:
+		_unbind(state)
+		state = null
+	if _current_id.is_empty():
+		push_error("RunSession: road has no start")
+		return false
+	run_phase = PHASE_MAP
+	_log("站在%s口" % _road.road_name)
+	return true
 
 
 func restart_fight() -> void:
@@ -70,8 +99,94 @@ func choose_reward(index: int) -> bool:
 		return false
 	deck_ids.append(picked.id)
 	offers = []
-	encounter_index += 1
-	return _begin_encounter()
+	_return_to_map()
+	_log("收了符，回到巷中")
+	return true
+
+
+func travel(index: int) -> bool:
+	if run_phase != PHASE_MAP:
+		push_error("RunSession: cannot choose a road now")
+		return false
+	var open_nodes: Array[Dictionary] = _open_nodes()
+	if index < 0 or index >= open_nodes.size():
+		push_error("RunSession: road index %d is out of range" % index)
+		return false
+	var node: Dictionary = open_nodes[index]
+	var kind: String = str(node["kind"])
+	_step_to(str(node["id"]))
+	if kind == RoadAct.KIND_COMBAT:
+		return _begin_encounter(str(node["enemy"]), str(node["name"]))
+	if kind == RoadAct.KIND_SHOP:
+		return _open_shop(str(node["name"]))
+	if kind == RoadAct.KIND_END:
+		if not _cleared.has(_current_id):
+			_cleared.append(_current_id)
+		run_phase = PHASE_DONE
+		run_result = "victory"
+		_log("出了这条巷")
+		return true
+	push_error("RunSession: cannot enter node kind '%s'" % kind)
+	return false
+
+
+func buy_ware(index: int) -> bool:
+	if run_phase != PHASE_SHOP:
+		push_error("RunSession: there is no shop open")
+		return false
+	if index < 0 or index >= wares.size():
+		push_error("RunSession: ware index %d is out of range" % index)
+		return false
+	if index < _sold.size() and _sold[index]:
+		push_error("RunSession: that talisman is already bought")
+		return false
+	var card: CardData = wares[index]
+	if card == null:
+		push_error("RunSession: ware is missing")
+		return false
+	var price: int = card_price(card)
+	if incense < price:
+		push_error("RunSession: not enough 香火")
+		return false
+	incense -= price
+	deck_ids.append(card.id)
+	_sold[index] = true
+	_log("请到 %s" % card.card_name)
+	return true
+
+
+func remove_deck_card(index: int) -> bool:
+	if run_phase != PHASE_SHOP:
+		push_error("RunSession: there is no shop open")
+		return false
+	if _removed_here:
+		push_error("RunSession: a card was already taken out here")
+		return false
+	if incense < REMOVE_COST:
+		push_error("RunSession: not enough 香火 to remove a card")
+		return false
+	if index < 0 or index >= deck_ids.size():
+		push_error("RunSession: deck index %d is out of range" % index)
+		return false
+	if deck_ids.size() <= 1:
+		push_error("RunSession: the deck must keep one card")
+		return false
+	incense -= REMOVE_COST
+	deck_ids.remove_at(index)
+	_removed_here = true
+	_log("从牌组抽走一张")
+	return true
+
+
+func leave_shop() -> bool:
+	if run_phase != PHASE_SHOP:
+		push_error("RunSession: there is no shop to leave")
+		return false
+	wares = []
+	_sold = []
+	_return_to_map()
+	_log("离开香烛铺")
+	return true
 
 
 func apply_command(raw: String) -> void:
@@ -89,18 +204,37 @@ func apply_command(raw: String) -> void:
 		restart_fight()
 	elif cmd == "choose":
 		choose_reward(int(data.get("index", -1)))
+	elif cmd == "travel":
+		travel(int(data.get("index", -1)))
+	elif cmd == "buy":
+		buy_ware(int(data.get("index", -1)))
+	elif cmd == "remove":
+		remove_deck_card(int(data.get("index", -1)))
+	elif cmd == "leave":
+		leave_shop()
 	else:
 		push_error("RunSession: unknown command '%s'" % cmd)
 
 
 func snapshot() -> Dictionary:
-	var snap: Dictionary = CombatViewModel.build(state, log_lines)
+	var snap: Dictionary = {}
+	if state == null:
+		snap = _blank_fight()
+	else:
+		snap = CombatViewModel.build(state, log_lines)
 	snap["runPhase"] = run_phase
-	snap["encounter"] = encounter_index + 1
-	snap["encounterCount"] = ENCOUNTERS.size()
+	snap["incense"] = incense
+	snap["roadName"] = ""
+	if _road != null:
+		snap["roadName"] = _road.road_name
 	snap["deckSize"] = deck_ids.size()
+	var showing_fight: bool = run_phase == PHASE_FIGHT or run_phase == PHASE_REWARD
+	snap["encounter"] = _fights_done + (1 if showing_fight else 0)
+	snap["encounterCount"] = _combat_count()
 	snap["offers"] = _offer_views()
-	if run_phase == PHASE_REWARD:
+	snap["map"] = _map_view()
+	snap["shop"] = _shop_view()
+	if run_phase == PHASE_REWARD or run_phase == PHASE_MAP or run_phase == PHASE_SHOP:
 		snap["result"] = ""
 	elif run_phase == PHASE_DONE:
 		snap["result"] = run_result
@@ -111,11 +245,44 @@ func snapshot_json() -> String:
 	return JSON.stringify(snapshot())
 
 
-func _begin_encounter() -> bool:
-	if encounter_index < 0 or encounter_index >= ENCOUNTERS.size():
-		push_error("RunSession: encounter %d is out of range" % encounter_index)
-		return false
-	var enemy: EnemyData = JsonLoader.load_enemy(ENCOUNTERS[encounter_index])
+static func card_price(card: CardData) -> int:
+	if card == null:
+		return PRICE_BASE
+	return PRICE_BASE + card.yang_cost * PRICE_STEP
+
+
+func _return_to_map() -> void:
+	if not _current_id.is_empty() and not _cleared.has(_current_id):
+		_cleared.append(_current_id)
+	run_phase = PHASE_MAP
+
+
+func _step_to(node_id: String) -> void:
+	if not _current_id.is_empty() and _current_id != node_id and not _cleared.has(_current_id):
+		_cleared.append(_current_id)
+	_current_id = node_id
+
+
+func _open_nodes() -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	if _road == null or _current_id.is_empty():
+		return found
+	var current: Dictionary = _road.node(_current_id)
+	if current.is_empty():
+		return found
+	var next_ids: Array = current["next"]
+	for i in next_ids.size():
+		var next_id: String = str(next_ids[i])
+		if _cleared.has(next_id):
+			continue
+		var node: Dictionary = _road.node(next_id)
+		if not node.is_empty():
+			found.append(node)
+	return found
+
+
+func _begin_encounter(enemy_path: String, place_name: String) -> bool:
+	var enemy: EnemyData = JsonLoader.load_enemy(enemy_path)
 	if enemy == null:
 		return false
 	var deck: Array[CardData] = _resolve_deck()
@@ -126,7 +293,7 @@ func _begin_encounter() -> bool:
 	var next: CombatState = CombatState.new()
 	next.max_yang_qi = StarterEncounter.MAX_YANG
 	next.draw_per_turn = StarterEncounter.DRAW_PER_TURN
-	var started: bool = next.start_combat(StarterEncounter.PLAYER_HP, deck, roster, _serial + encounter_index)
+	var started: bool = next.start_combat(StarterEncounter.PLAYER_HP, deck, roster, _serial + _fights_done)
 	if not started:
 		push_error("RunSession: encounter did not start")
 		return false
@@ -137,7 +304,16 @@ func _begin_encounter() -> bool:
 	run_phase = PHASE_FIGHT
 	run_result = ""
 	log_lines.clear()
-	_log("第 %d 场 %s" % [encounter_index + 1, enemy.display_name])
+	_log("%s · %s" % [place_name, enemy.display_name])
+	return true
+
+
+func _open_shop(place_name: String) -> bool:
+	_roll_wares()
+	_removed_here = false
+	run_phase = PHASE_SHOP
+	log_lines.clear()
+	_log("进了%s" % place_name)
 	return true
 
 
@@ -156,13 +332,29 @@ func _resolve_deck() -> Array[CardData]:
 
 func _roll_offers() -> void:
 	offers = []
+	var rolled: Array[CardData] = _roll_cards(OFFER_COUNT, 17)
+	for i in rolled.size():
+		offers.append(rolled[i])
+
+
+func _roll_wares() -> void:
+	wares = []
+	_sold = []
+	var rolled: Array[CardData] = _roll_cards(SHOP_COUNT, 31)
+	for i in rolled.size():
+		wares.append(rolled[i])
+		_sold.append(false)
+
+
+func _roll_cards(count: int, salt: int) -> Array[CardData]:
+	var picked: Array[CardData] = []
 	var catalog: CardDB = _cards()
 	var pool: Array[String] = catalog.card_ids()
-	if pool.size() < OFFER_COUNT:
-		push_error("RunSession: not enough cards to offer a reward")
-		return
+	if pool.size() < count:
+		push_error("RunSession: not enough cards to offer")
+		return picked
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = _serial * 17 + encounter_index
+	rng.seed = _serial * salt + _fights_done
 	var cursor: int = pool.size() - 1
 	while cursor > 0:
 		var swap_index: int = rng.randi_range(0, cursor)
@@ -170,12 +362,13 @@ func _roll_offers() -> void:
 		pool[cursor] = pool[swap_index]
 		pool[swap_index] = tmp
 		cursor -= 1
-	var picked: int = 0
-	while picked < OFFER_COUNT:
-		var card: CardData = catalog.get_card(pool[picked])
+	var index: int = 0
+	while index < count:
+		var card: CardData = catalog.get_card(pool[index])
 		if card != null:
-			offers.append(card)
-		picked += 1
+			picked.append(card)
+		index += 1
+	return picked
 
 
 func _offer_views() -> Array:
@@ -183,6 +376,120 @@ func _offer_views() -> Array:
 	for i in offers.size():
 		views.append(CombatViewModel.card_view(offers[i], i, true))
 	return views
+
+
+func _map_view() -> Dictionary:
+	var body: Dictionary = {}
+	var node_views: Array = []
+	var edge_views: Array = []
+	body["nodes"] = node_views
+	body["edges"] = edge_views
+	if _road == null:
+		return body
+	var open_ids: Dictionary = {}
+	var open_nodes: Array[Dictionary] = _open_nodes()
+	for i in open_nodes.size():
+		open_ids[str(open_nodes[i]["id"])] = i + 1
+	for i in _road.order.size():
+		var node: Dictionary = _road.node(_road.order[i])
+		var node_id: String = str(node["id"])
+		var view: Dictionary = {}
+		view["id"] = node_id
+		view["name"] = str(node["name"])
+		view["kind"] = str(node["kind"])
+		view["column"] = int(node["column"])
+		view["row"] = int(node["row"])
+		view["incense"] = int(node["incense"])
+		view["enemyName"] = str(node["enemyName"])
+		view["key"] = int(open_ids.get(node_id, 0))
+		view["state"] = _node_state(node_id, open_ids.has(node_id))
+		node_views.append(view)
+		var next_ids: Array = node["next"]
+		for n in next_ids.size():
+			var edge: Dictionary = {}
+			edge["from"] = node_id
+			edge["to"] = str(next_ids[n])
+			edge_views.append(edge)
+	body["nodes"] = node_views
+	body["edges"] = edge_views
+	return body
+
+
+func _node_state(node_id: String, is_open: bool) -> String:
+	if is_open and run_phase == PHASE_MAP:
+		return "open"
+	if node_id == _current_id and (run_phase == PHASE_MAP or run_phase == PHASE_DONE):
+		return "current"
+	if _cleared.has(node_id):
+		return "cleared"
+	if node_id == _current_id:
+		return "current"
+	return "locked"
+
+
+func _shop_view() -> Dictionary:
+	var body: Dictionary = {}
+	body["title"] = ""
+	body["removeCost"] = REMOVE_COST
+	body["removed"] = _removed_here
+	body["wares"] = []
+	body["deck"] = []
+	if run_phase != PHASE_SHOP or _road == null:
+		return body
+	var here: Dictionary = _road.node(_current_id)
+	body["title"] = str(here.get("name", ""))
+	var views: Array = []
+	for i in wares.size():
+		var card: CardData = wares[i]
+		var sold: bool = i < _sold.size() and _sold[i]
+		var price: int = card_price(card)
+		var affordable: bool = (not sold) and incense >= price
+		var view: Dictionary = CombatViewModel.card_view(card, i, affordable)
+		view["price"] = price
+		view["sold"] = sold
+		views.append(view)
+	body["wares"] = views
+	var deck_views: Array = []
+	var catalog: CardDB = _cards()
+	for i in deck_ids.size():
+		var deck_card: CardData = catalog.get_card(deck_ids[i])
+		var can_remove: bool = (not _removed_here) and incense >= REMOVE_COST and deck_ids.size() > 1
+		deck_views.append(CombatViewModel.card_view(deck_card, i, can_remove))
+	body["deck"] = deck_views
+	return body
+
+
+func _combat_count() -> int:
+	if _road == null:
+		return 0
+	var count: int = 0
+	for i in _road.order.size():
+		var node: Dictionary = _road.node(_road.order[i])
+		if str(node["kind"]) == RoadAct.KIND_COMBAT:
+			count += 1
+	return count
+
+
+func _blank_fight() -> Dictionary:
+	var snap: Dictionary = {}
+	snap["preview"] = false
+	snap["turn"] = 0
+	snap["phase"] = ""
+	snap["log"] = _copy_log()
+	snap["result"] = ""
+	snap["drawCount"] = 0
+	snap["discardCount"] = 0
+	snap["player"] = {}
+	snap["enemy"] = {}
+	snap["hand"] = []
+	return snap
+
+
+func _copy_log() -> Array:
+	var copy: Array = []
+	for i in log_lines.size():
+		copy.append(log_lines[i])
+	return copy
 
 
 func _cards() -> CardDB:
@@ -233,14 +540,17 @@ func _disconnect(bus: Signal, callback: Callable) -> void:
 
 func _on_combat_ended(victory: bool) -> void:
 	if victory:
-		if encounter_index >= ENCOUNTERS.size() - 1:
-			run_phase = PHASE_DONE
-			run_result = "victory"
-			_log("这一路走完了")
-			return
+		var here: Dictionary = {}
+		if _road != null:
+			here = _road.node(_current_id)
+		var gained: int = 0
+		if not here.is_empty():
+			gained = int(here["incense"])
+		incense += gained
+		_fights_done += 1
 		run_phase = PHASE_REWARD
 		_roll_offers()
-		_log("这一场赢了，择一纸符")
+		_log("这一场赢了，得香火 %d" % gained)
 		return
 	run_phase = PHASE_DONE
 	run_result = "defeat"

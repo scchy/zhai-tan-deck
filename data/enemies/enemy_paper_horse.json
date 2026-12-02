@@ -1,0 +1,8 @@
+{
+  "id": "enemy_paper_horse",
+  "name": "纸马",
+  "max_hp": 36,
+  "attack_damage": 8,
+  "defend_block": 5,
+  "intent_pattern": ["attack", "attack", "defend"]
+}

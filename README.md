@@ -8,7 +8,7 @@
 
 用浏览器打开 `ui/combat/index.html` 可看战斗画面的预览静帧（不跑规则）。
 
-Godot 4.3 按 F5 会开始真正的对局：先打纸扎童子，赢了从三张符里选一张加入牌组，再打石敢当。装了 WebKitGTK 4.1 时，HTML 嵌在窗口里（插件 [Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。否则会在浏览器打开本机页面，规则仍由 Godot 计算。`1`–`9` 出牌，空格结束回合，奖励时 `1`–`3` 择符，`R` 从头再来。界面约束见 [docs/combat-ui.md](docs/combat-ui.md)。
+Godot 4.3 按 F5 从纸巷的地图开始。选开战或香烛铺；打赢后择一纸符，再回到地图。香火用来请符或抽走一张牌。装了 WebKitGTK 4.1 时，HTML 嵌在窗口里（插件 [Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。否则会在浏览器打开本机页面，规则仍由 Godot 计算。地图上 `1`–`9` 选路；战斗里 `1`–`9` 出牌，空格结束回合；奖励 `1`–`3`；铺里 `1`–`3` 买符，`X` 再 `1`–`9` 抽牌，空格离开；`R` 从头再来。界面约束见 [docs/combat-ui.md](docs/combat-ui.md)。
 
 ```bash
 # 单元测试（需先安装 Godot 4.x 与 GUT 插件）

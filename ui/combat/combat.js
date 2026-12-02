@@ -5,6 +5,17 @@
 const LIVE = new URLSearchParams(location.search).get("live") === "1";
 
 const turnEl = document.getElementById("turn");
+const incenseEl = document.getElementById("incense");
+const appEl = document.getElementById("app");
+const roadEl = document.getElementById("road");
+const roadNodes = document.getElementById("road-nodes");
+const roadLines = document.getElementById("road-lines");
+const shopEl = document.getElementById("shop");
+const shopTitle = document.getElementById("shop-title");
+const shopWares = document.getElementById("shop-wares");
+const shopDeck = document.getElementById("shop-deck");
+const shopRemove = document.getElementById("shop-remove");
+const shopLeave = document.getElementById("shop-leave");
 const encounterEl = document.getElementById("encounter");
 const enemyPortrait = document.querySelector(".fighter.enemy .portrait");
 const rewardEl = document.getElementById("reward");
@@ -38,6 +49,7 @@ const restartBtn = document.getElementById("restart");
 
 let lastRaw = "";
 let latest = null;
+let shopRemoving = false;
 
 function send(cmd) {
   const raw = JSON.stringify(cmd);
@@ -69,18 +81,41 @@ function enemyArt(id) {
   if (id === "enemy_shigandang") {
     return "assets/shigandang.png";
   }
+  if (id === "enemy_paper_horse") {
+    return "assets/paper_horse.png";
+  }
   return "assets/paper_doll.png";
+}
+
+function phaseOf(data) {
+  return data.runPhase || "fight";
 }
 
 function render(data) {
   latest = data;
-  previewNote.hidden = !data.preview;
-  turnEl.textContent = "第 " + data.turn + " 回合";
-  if (encounterEl) {
-    encounterEl.textContent = "第 " + (data.encounter || 1) + " 场";
+  const phase = phaseOf(data);
+  if (phase !== "shop") {
+    shopRemoving = false;
   }
-  if (enemyPortrait) {
-    enemyPortrait.src = enemyArt(data.enemy && data.enemy.id);
+  previewNote.hidden = !data.preview;
+  if (appEl) {
+    appEl.classList.toggle("mode-map", phase === "map" || phase === "done");
+    appEl.classList.toggle("mode-shop", phase === "shop");
+    appEl.classList.toggle("mode-fight", phase === "fight" || phase === "reward");
+  }
+  if (incenseEl) {
+    incenseEl.textContent = "香火 " + (data.incense || 0);
+  }
+  turnEl.textContent = phase === "fight" || phase === "reward" ? ("第 " + data.turn + " 回合") : (data.roadName || "");
+  if (encounterEl) {
+    encounterEl.textContent = phase === "fight" || phase === "reward"
+      ? ("第 " + (data.encounter || 1) + " 场")
+      : "";
+  }
+  paintRoad(data, phase);
+  paintShop(data, phase);
+  if (enemyPortrait && data.enemy && data.enemy.id) {
+    enemyPortrait.src = enemyArt(data.enemy.id);
   }
   const lines = (data.log || []).slice();
   lines.reverse();
@@ -98,18 +133,147 @@ function render(data) {
   paintHand(data.hand || []);
   endTurn.disabled = data.runPhase === "reward" || data.phase !== "player";
   paintOffers(data);
-  if (data.runPhase === "done" && data.result === "victory") {
+  if (data.result === "victory") {
     resultEl.hidden = false;
-    resultText.textContent = "这一路走完了\n你赢了";
-  } else if (data.result === "victory" && data.runPhase !== "reward") {
-    resultEl.hidden = false;
-    resultText.textContent = "这一场赢了\n你赢了";
+    resultText.textContent = "出了这条巷\n你赢了";
   } else if (data.result === "defeat") {
     resultEl.hidden = false;
     resultText.textContent = "阳气散尽\n你输了";
   } else {
     resultEl.hidden = true;
   }
+}
+
+function nodeAnchor(node) {
+  return {
+    x: 10 + (node.column || 0) * 18,
+    y: 22 + (node.row || 0) * 24,
+  };
+}
+
+function kindLabel(kind) {
+  if (kind === "combat") {
+    return "开战";
+  }
+  if (kind === "shop") {
+    return "香烛";
+  }
+  if (kind === "end") {
+    return "出巷";
+  }
+  return "巷口";
+}
+
+function paintRoad(data, phase) {
+  if (!roadEl || !roadNodes || !roadLines) {
+    return;
+  }
+  const showing = phase === "map" || phase === "done";
+  roadEl.hidden = !showing;
+  roadNodes.replaceChildren();
+  roadLines.replaceChildren();
+  if (!showing) {
+    return;
+  }
+  const map = data.map || {};
+  const nodes = map.nodes || [];
+  const byId = {};
+  nodes.forEach(function (node) {
+    byId[node.id] = node;
+    const spot = nodeAnchor(node);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "road-node state-" + (node.state || "locked");
+    button.style.left = spot.x + "%";
+    button.style.top = spot.y + "%";
+    button.disabled = node.state !== "open";
+    if (node.key) {
+      button.appendChild(line("road-key", String(node.key)));
+    }
+    button.appendChild(line("road-kind", kindLabel(node.kind)));
+    button.appendChild(line("road-name", node.name || ""));
+    if (node.kind === "combat") {
+      button.appendChild(line("road-detail", node.enemyName || ""));
+      if (node.incense) {
+        button.appendChild(line("road-detail", "+" + node.incense + " 香火"));
+      }
+    } else if (node.kind === "shop") {
+      button.appendChild(line("road-detail", "请符"));
+    } else if (node.state === "current") {
+      button.appendChild(line("road-detail", "你在这"));
+    }
+    if (node.state === "cleared") {
+      button.appendChild(line("road-seal", "过"));
+    }
+    button.addEventListener("click", function () {
+      if (node.state === "open") {
+        send({ cmd: "travel", index: node.key - 1 });
+      }
+    });
+    roadNodes.appendChild(button);
+  });
+  (map.edges || []).forEach(function (edge) {
+    const from = byId[edge.from];
+    const to = byId[edge.to];
+    if (!from || !to) {
+      return;
+    }
+    const a = nodeAnchor(from);
+    const b = nodeAnchor(to);
+    const x1 = a.x + 7;
+    const y1 = a.y + 9;
+    const x2 = b.x + 7;
+    const y2 = b.y + 9;
+    const bend = Math.max(y1, y2) + 10;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M " + x1 + " " + y1 + " Q " + ((x1 + x2) / 2) + " " + bend + " " + x2 + " " + y2);
+    roadLines.appendChild(path);
+  });
+}
+
+function paintShop(data, phase) {
+  if (!shopEl) {
+    return;
+  }
+  const showing = phase === "shop";
+  shopEl.hidden = !showing;
+  if (!showing) {
+    return;
+  }
+  const shop = data.shop || {};
+  if (shopTitle) {
+    shopTitle.textContent = shop.title || "香烛铺";
+  }
+  if (shopRemove) {
+    shopRemove.textContent = shop.removed ? "已经抽走过" : ("抽走一张 · " + (shop.removeCost || 0) + " 香火");
+    shopRemove.disabled = !!shop.removed;
+  }
+  if (shopWares) {
+    shopWares.replaceChildren();
+    (shop.wares || []).forEach(function (ware) {
+      shopWares.appendChild(wareBlock(ware, ware.sold ? "已请" : (ware.price + " 香火"), function () {
+        send({ cmd: "buy", index: ware.index });
+      }));
+    });
+  }
+  if (shopDeck) {
+    shopDeck.hidden = !shopRemoving;
+    shopDeck.replaceChildren();
+    (shop.deck || []).forEach(function (card) {
+      const label = (card.index < 9 ? (card.index + 1) + " " : "") + "抽走";
+      shopDeck.appendChild(wareBlock(card, label, function () {
+        send({ cmd: "remove", index: card.index });
+      }));
+    });
+  }
+}
+
+function wareBlock(card, caption, onClick) {
+  const wrap = document.createElement("div");
+  wrap.className = "ware";
+  wrap.appendChild(makeCard(card, onClick));
+  wrap.appendChild(line("price", caption));
+  return wrap;
 }
 
 function paintOffers(data) {
@@ -231,23 +395,68 @@ restartBtn.addEventListener("click", function () {
   send({ cmd: "restart" });
 });
 
+if (shopRemove) {
+  shopRemove.addEventListener("click", function () {
+    shopRemoving = !shopRemoving;
+    if (latest) {
+      paintShop(latest, phaseOf(latest));
+    }
+  });
+}
+
+if (shopLeave) {
+  shopLeave.addEventListener("click", function () {
+    send({ cmd: "leave" });
+  });
+}
+
 window.addEventListener("keydown", function (event) {
-  if (event.repeat) {
+  if (event.repeat || !latest) {
     return;
   }
-  if (latest && latest.runPhase === "reward") {
-    if (event.key === "r" || event.key === "R") {
-      send({ cmd: "restart" });
-    } else if (event.key >= "1" && event.key <= "3") {
+  const phase = phaseOf(latest);
+  if (event.key === "r" || event.key === "R") {
+    send({ cmd: "restart" });
+    return;
+  }
+  if (phase === "map") {
+    if (event.key >= "1" && event.key <= "9") {
+      send({ cmd: "travel", index: Number(event.key) - 1 });
+    }
+    return;
+  }
+  if (phase === "shop") {
+    if (event.key === "x" || event.key === "X") {
+      shopRemoving = !shopRemoving;
+      paintShop(latest, phase);
+      return;
+    }
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      send({ cmd: "leave" });
+      return;
+    }
+    if (shopRemoving && event.key >= "1" && event.key <= "9") {
+      send({ cmd: "remove", index: Number(event.key) - 1 });
+      return;
+    }
+    if (!shopRemoving && event.key >= "1" && event.key <= "3") {
+      send({ cmd: "buy", index: Number(event.key) - 1 });
+    }
+    return;
+  }
+  if (phase === "reward") {
+    if (event.key >= "1" && event.key <= "3") {
       send({ cmd: "choose", index: Number(event.key) - 1 });
     }
+    return;
+  }
+  if (phase === "done") {
     return;
   }
   if (event.key === " " || event.key === "Enter") {
     event.preventDefault();
     send({ cmd: "end" });
-  } else if (event.key === "r" || event.key === "R") {
-    send({ cmd: "restart" });
   } else if (event.key >= "1" && event.key <= "9") {
     send({ cmd: "play", index: Number(event.key) - 1 });
   }
@@ -275,6 +484,12 @@ function boot() {
     still = "preview-reward.json";
   } else if (frame === "fight2") {
     still = "preview-fight2.json";
+  } else if (frame === "map") {
+    still = "preview-map.json";
+  } else if (frame === "shop") {
+    still = "preview-shop.json";
+  } else if (frame === "lane") {
+    still = "preview-lane.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

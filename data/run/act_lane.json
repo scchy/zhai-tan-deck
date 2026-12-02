@@ -1,0 +1,61 @@
+{
+  "id": "act_lane",
+  "name": "纸巷",
+  "incense_start": 20,
+  "nodes": [
+    {
+      "id": "gate",
+      "name": "巷口",
+      "kind": "start",
+      "column": 0,
+      "row": 1,
+      "next": ["doll", "shop"]
+    },
+    {
+      "id": "doll",
+      "name": "纸扎巷",
+      "kind": "combat",
+      "column": 1,
+      "row": 0,
+      "enemy": "res://data/enemies/enemy_paper_doll.json",
+      "incense": 12,
+      "next": ["horse"]
+    },
+    {
+      "id": "shop",
+      "name": "香烛铺",
+      "kind": "shop",
+      "column": 1,
+      "row": 2,
+      "next": ["horse", "stone"]
+    },
+    {
+      "id": "horse",
+      "name": "纸马桥",
+      "kind": "combat",
+      "column": 2,
+      "row": 1,
+      "enemy": "res://data/enemies/enemy_paper_horse.json",
+      "incense": 16,
+      "next": ["stone"]
+    },
+    {
+      "id": "stone",
+      "name": "石坊",
+      "kind": "combat",
+      "column": 3,
+      "row": 1,
+      "enemy": "res://data/enemies/enemy_shigandang.json",
+      "incense": 22,
+      "next": ["end"]
+    },
+    {
+      "id": "end",
+      "name": "出巷",
+      "kind": "end",
+      "column": 4,
+      "row": 1,
+      "next": []
+    }
+  ]
+}

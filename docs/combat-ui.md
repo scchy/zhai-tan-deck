@@ -2,7 +2,7 @@
 
 战斗规则留在 `scripts/combat` 与 `scripts/effects`。不要为界面改数值、出牌或煞气规则。
 
-画面是 `ui/combat/` 里的 HTML / CSS / JS。Godot 只把 `CombatState` 收成 JSON 快照送过去，并收回 play / end / restart / choose。不要在 JavaScript 里再写一套战斗规则。`preview.json`、`preview-reward.json`、`preview-fight2.json` 只是给浏览器看的静帧。
+画面是 `ui/combat/` 里的 HTML / CSS / JS。Godot 只把局面收成 JSON 快照送过去，并收回 play / end / restart / choose / travel / buy / remove / leave。不要在 JavaScript 里再写一套战斗、地图或商店规则。`preview.json` 和 `?frame=map`、`?frame=shop`、`?frame=reward` 只是给浏览器看的静帧。
 
 禁止再用几何图形冒充人物：不要圆、方块、梯子计量器或菱形意图。旅人和纸扎童子用绘制好的立绘，院子用背景画，意图和煞气用做好的图标与刻度。
 
@@ -20,9 +20,9 @@
 
 战斗记录只做短 ticker（最近两三行），禁止横贯画面中部的宽日志带。
 
-一局是两场：纸扎童子，赢了在同一画面用符牌选一张加入牌组，再打石敢当。输了或打完第二场都可以重开。
+一局从纸巷的地图开始。亮着的牌子可以走：开战、香烛铺，或巷尾。赢了先择一纸符，再回到地图，不自动跳进下一场。香火是这一路的钱，打赢会得一点，铺里可以请符或抽走一张牌。输了，或走上出巷，这一局结束。`R` 回到巷口。
 
-快捷键：`1`–`9` 出牌，`Space` / `Enter` 结束回合，奖励时 `1`–`3` 择符，`R` 从头再来。
+快捷键：地图上 `1`–`9` 选亮着的路。战斗里 `1`–`9` 出牌，`Space` / `Enter` 结束回合，奖励时 `1`–`3` 择符。铺里 `1`–`3` 买符，`X` 展开牌组后再用 `1`–`9` 抽走，`Space` / `Enter` 离开。`R` 从头再来。
 
 分辨率 16:9，按 1920×1080 排，并在更小窗口里仍可读。牌和结束回合是大点击目标。
 
