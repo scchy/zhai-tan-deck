@@ -3,7 +3,14 @@ config_version=5
 
 [application]
 config/name="纸符志"
+run/main_scene="res://scenes/combat/combat_screen.tscn"
 config/features=PackedStringArray("4.3")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [editor_plugins]
 enabled=PackedStringArray("gut")
@@ -14,5 +21,6 @@ CardDBSingleton="*res://scripts/autoload/card_db_autoload.gd"
 EventBusSingleton="*res://scripts/autoload/event_bus_autoload.gd"
 
 [rendering]
+environment/defaults/default_clear_color=Color(0.556863, 0.792157, 0.901961, 1)
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

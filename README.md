@@ -6,6 +6,8 @@
 
 ## 快速开始
 
+用 Godot 4.3 打开工程后按 F5。主场景是 `scenes/combat/combat_screen.tscn`：打出手牌消耗阳气，空格结束回合，赢或输掉对纸扎童子的一局。当前界面是占位，配色按年画白天场。
+
 ```bash
 # 单元测试（需先安装 Godot 4.x 与 GUT 插件）
 godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
