@@ -1,0 +1,11 @@
+{
+  "id": "card_river_lamp",
+  "name": "河灯引",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 1,
+  "effects": [
+    { "type": "damage", "value": 5, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "frail", "value": 1, "target": "selected_enemy" }
+  ]
+}

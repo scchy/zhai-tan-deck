@@ -1,0 +1,64 @@
+extends GutTest
+
+
+func test_the_wharf_is_a_second_way_out() -> void:
+	var run: RunSession = RunSession.new()
+	assert_true(run.start_fight(1))
+	assert_eq(_open_index(run, "河埠") >= 0, true)
+	assert_eq(_open_index(run, "纸扎巷") >= 0, true)
+	assert_true(run.travel(_open_index(run, "河埠")))
+	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
+	var enemy: Dictionary = run.snapshot()["enemy"]
+	assert_eq(str(enemy["id"]), "enemy_river_lamp")
+	assert_eq(str(enemy["name"]), "河灯")
+	assert_eq(str(enemy["intent"]), "defend")
+	assert_eq(int(enemy["intentValue"]), 7)
+	assert_eq(int(enemy["maxHp"]), 40)
+	assert_ne(int(enemy["maxHp"]), 30)
+	run.state.enemies[0].hp = 0
+	assert_true(run.end_player_turn())
+	assert_eq(run.incense, 38)
+	assert_eq(run.run_phase, RunSession.PHASE_REWARD)
+	assert_true(run.choose_reward(0))
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "芦席") >= 0, true)
+	assert_eq(_open_index(run, "纸马桥"), -1)
+	assert_eq(_open_index(run, "出巷"), -1)
+	assert_true(run.travel(_open_index(run, "芦席")))
+	assert_eq(run.run_phase, RunSession.PHASE_EVENT)
+	assert_eq(str((run.snapshot()["event"] as Dictionary)["title"]), "芦席")
+	var before: int = run.incense
+	assert_true(run.pick_choice(2))
+	assert_eq(run.player_hp, StarterEncounter.PLAYER_HP - 4)
+	assert_eq(run.incense, before + 12)
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "出巷") >= 0, true)
+	assert_true(run.travel(_open_index(run, "出巷")))
+	assert_eq(run.run_phase, RunSession.PHASE_DONE)
+	assert_eq(str(run.snapshot()["result"]), "victory")
+
+
+func test_new_cards_resolve_from_effects() -> void:
+	var ward: CardData = JsonLoader.load_card("res://data/cards/card_ink_ward.json")
+	assert_eq(ward.card_name, "青墨符")
+	assert_true(CardText.describe_card(ward).find("护体 6") >= 0)
+	assert_true(CardText.describe_card(ward).find("抽 1 张") >= 0)
+	var lamp: CardData = JsonLoader.load_card("res://data/cards/card_river_lamp.json")
+	assert_true(CardText.describe_card(lamp).find("伤害 5") >= 0)
+	assert_true(CardText.describe_card(lamp).find("脆弱 1") >= 0)
+	var seal: CardData = JsonLoader.load_card("res://data/cards/card_dispel_sha.json")
+	assert_eq(seal.sha_delta, -1)
+	assert_eq(CardText.sha_line(seal), "煞-1")
+	assert_true(CardText.describe_card(seal).find("煞") >= 0)
+	var boat: CardData = JsonLoader.load_card("res://data/cards/card_paper_boat.json")
+	assert_true(CardText.describe_card(boat).find("伤害 4") >= 0)
+	assert_true(CardText.describe_card(boat).find("护体 4") >= 0)
+
+
+func _open_index(run: RunSession, node_name: String) -> int:
+	var nodes: Array = (run.snapshot()["map"] as Dictionary)["nodes"]
+	for i in nodes.size():
+		var node: Dictionary = nodes[i]
+		if str(node["name"]) == node_name and str(node["state"]) == "open":
+			return int(node["key"]) - 1
+	return -1

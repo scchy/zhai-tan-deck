@@ -89,6 +89,9 @@ function enemyArt(id) {
   if (id === "enemy_paper_horse") {
     return "assets/paper_horse.png";
   }
+  if (id === "enemy_river_lamp") {
+    return "assets/river_lamp.png";
+  }
   return "assets/paper_doll.png";
 }
 
@@ -556,6 +559,8 @@ function boot() {
     still = "preview-lane.json";
   } else if (frame === "event") {
     still = "preview-event.json";
+  } else if (frame === "river") {
+    still = "preview-river.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();
