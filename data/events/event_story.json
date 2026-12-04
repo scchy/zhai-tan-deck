@@ -1,0 +1,30 @@
+{
+  "id": "event_story",
+  "name": "说书",
+  "text": "渡口旁有人说书。案上摊着话本，筐里是货。",
+  "choices": [
+    {
+      "label": "听一段",
+      "text": "花 5 香火\n气血回复 7",
+      "effects": [
+        { "type": "incense", "value": -5 },
+        { "type": "heal", "value": 7 }
+      ]
+    },
+    {
+      "label": "买一本",
+      "text": "花 8 香火\n添一张话本",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_storybook" }
+      ]
+    },
+    {
+      "label": "掀他的筐",
+      "text": "货郎抄起扁担。",
+      "effects": [
+        { "type": "fight", "enemy": "res://data/enemies/enemy_peddler.json" }
+      ]
+    }
+  ]
+}

@@ -60,6 +60,14 @@
 				"to": "tea"
 			},
 			{
+				"from": "ferry",
+				"to": "story"
+			},
+			{
+				"from": "story",
+				"to": "tea"
+			},
+			{
 				"from": "tea",
 				"to": "end"
 			},
@@ -163,6 +171,17 @@
 				"kind": "combat",
 				"name": "渡口",
 				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 6,
+				"enemyName": "",
+				"id": "story",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "说书",
+				"row": 0,
 				"state": "locked"
 			},
 			{

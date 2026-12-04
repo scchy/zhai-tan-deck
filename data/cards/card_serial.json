@@ -1,0 +1,10 @@
+{
+  "id": "card_serial",
+  "name": "连台",
+  "faction": "wulei",
+  "yang_cost": 2,
+  "sha_delta": 1,
+  "effects": [
+    { "type": "damage", "value": 9, "target": "selected_enemy" }
+  ]
+}
