@@ -1,23 +1,158 @@
-# 纸符志（暂名）
+<p align="center">
+  <img src="docs/images/badge-godot.png" alt="Godot 4.3" height="20">
+</p>
 
-民国志怪民俗 × 卡牌构筑 Roguelike（Godot 4.x）。TapTap 篝火测试 + Steam EA 双端计划。
+# 纸符志
 
-> 工程约束见 [AGENTS.md](AGENTS.md) —— 修改代码前必读。现在能玩什么、还缺什么见 [ROADMAP.md](ROADMAP.md)。
+**黄纸符牌，走这条巷。**
 
-## 快速开始
+民国志怪民俗 × 卡牌构筑 Roguelike。工作标题，正在公开开发。从巷口进纸巷，或拐去河街。阳气每回合回到满，煞气跨回合留着。TapTap 篝火测试和 Steam 抢先体验仍是计划：没有上架页，仓库里也没有商店包。
 
-用浏览器打开 `ui/combat/index.html` 可看战斗画面的预览静帧（不跑规则）。
+<p align="center">
+  <img src="docs/images/paper-lane-loop.gif" width="880" alt="纸巷一轮：地图、纸马桥、香烛铺、井台">
+</p>
 
-Godot 4.3 按 F5 从巷口开始。可以走纸巷，也可以拐去河埠。河街打完摆渡人后，可以绕去说书，或直接去茶棚再出巷。路上有开战、香烛铺和遇见。遇见用 `1`–`3` 选一条，然后回到地图。打赢后择一纸符。香火用来请符或抽走一张牌。装了 WebKitGTK 4.1 时，HTML 嵌在窗口里（插件 [Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。否则会在浏览器打开本机页面，规则仍由 Godot 计算。地图上 `1`–`9` 选路；战斗里 `1`–`9` 出牌，空格结束回合；奖励和遇见 `1`–`3`；铺里 `1`–`3` 买符，`X` 再 `1`–`9` 抽牌，空格离开；`R` 从头再来。界面约束见 [docs/combat-ui.md](docs/combat-ui.md)。
+<p align="center">
+  <sub>八秒，无声。纸巷这一轮：地图、纸马桥、香烛铺、井台。录屏里的地图还只有纸巷，也没有说书。下面第一张是当前巷口，从 main 导出。</sub>
+</p>
+
+## 画面
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/map.jpg" alt="巷口地图：纸巷与河街" width="100%">
+      <p><b>巷口</b><br>上边纸巷，河埠进河街。渡口之后，说书和茶棚一起亮。<br><sub>Alley mouth. Paper lane on top, river street through the wharf. After the ferry, storytelling and the tea stall both light.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/combat-horse.jpg" alt="纸马桥，旅人对纸马" width="100%">
+      <p><b>纸马桥</b><br>旅人对纸马。<br><sub>Paper-horse bridge.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/shop.jpg" alt="香烛铺，三张符和抽牌" width="100%">
+      <p><b>香烛铺</b><br>三张符里请一张，或花香火抽走一张。<br><sub>Incense shop. Buy one talisman, or pay to pull a card out.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/event-well.jpg" alt="井台，三选一" width="100%">
+      <p><b>井台</b><br>遇见是两三条路里选一条。<br><sub>The well. An event is two or three choices.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/combat-river.jpg" alt="河埠，旅人对河灯" width="100%">
+      <p><b>河埠</b><br>河街的第一场，对河灯。<br><sub>The wharf. First fight on the river street, against the river lamp.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/combat-ferry.jpg" alt="渡口，旅人对摆渡人" width="100%">
+      <p><b>渡口</b><br>过河要打摆渡人。<br><sub>The crossing. The ferryman is the fight.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/event-story.jpg" width="880" alt="说书：听一段、买一本，或掀他的筐">
+</p>
+
+<p align="center">
+  <sub>说书。打完摆渡人之后和茶棚一起亮，可以跳过。茶棚仍通往出巷。掀筐会打货郎；仓库里还没有货郎立绘。<br>Storytelling, after the ferryman, lit together with the tea stall. You can skip it. The tea stall still leaves the lane. Overturning the basket fights the peddler. That portrait is not in the repo yet.</sub>
+</p>
+
+静帧是浏览器里的画面。右上角那一行写着：出牌和煞气只在 Godot 里算。
+
+## 现在能玩
+
+一条跑局，写在 [`data/run/act_lane.json`](data/run/act_lane.json)。没有第二幕。
+
+- **纸巷。** 纸扎巷或香烛铺，井台或土地龛，然后在纸马桥会合，经纸铺、石坊，出巷。
+- **河街。** 河埠打河灯，芦席，渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
+- **十九张牌，六个敌人，六处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎。遇见是井台、土地龛、纸铺、芦席、茶棚、说书。话本、醒木、货郎包、连台进奖励和香烛铺的牌池。开局那副牌没变。
+- **香烛铺。** 开局带一点香火，打赢再给。三张符里请一张，或花香火从牌组抽走一张。
+- **气血带着走。** 治疗和磕伤进下一场。只有重开才回到满血。
+
+还没做的不在这里展开。[ROADMAP.md](ROADMAP.md) 写了已经有的，和还缺的。
+
+## 跑起来
+
+**Godot 4.3。** 打开工程，按 F5，从巷口开一局。装了 WebKitGTK 4.1 时，画面嵌在窗口里（[Godot WRY](addons/godot_wry/NOTICE.txt)，MIT）。没装的话，浏览器打开本机页面，规则仍由 Godot 算。
+
+**只看静帧。** 打开 [`ui/combat/index.html`](ui/combat/index.html)。不出牌，也不改煞气。
+
+`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书
+
+**键。**
+
+| 哪里 | 按 |
+| --- | --- |
+| 地图 | `1`–`9` 选亮着的路，`R` 重开 |
+| 战斗 | `1`–`9` 出牌，空格或回车结束回合 |
+| 择符、遇见 | `1`–`3` |
+| 香烛铺 | `1`–`3` 请符，`X` 再 `1`–`9` 抽走一张，空格或回车离开 |
+
+**测试。** 本机需要 Godot 4.3。GUT 在 `addons/gut/`。
 
 ```bash
-# 单元测试（需先安装 Godot 4.x 与 GUT 插件）
 godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 ```
 
-## 计划文档
+## 还在计划里
 
-- 仓库内进度：[ROADMAP.md](ROADMAP.md)
-- 实施计划：`~/.openclaw/workspace/docs/plans/2026-12-01-taptap-roguelike-plan.md`
-- 调研报告：`~/.openclaw/workspace/research/taptap_game_research_2026-12-01.md`
-- 飞书文档：https://feishu.cn/docx/Ou8Kdbw44omYUOxnETtcybtZnlg
+更多的牌、敌人和更长的章节，音效，无头平衡机器人，以及 TapTap、Steam 的包。都以 [ROADMAP.md](ROADMAP.md) 为准。
+
+改规则或界面之前先读 [AGENTS.md](AGENTS.md) 和 [docs/combat-ui.md](docs/combat-ui.md)。字体锁在 AGENTS.md 第 7 节。
+
+仓库根目录还没有选许可证。字体和两个插件各自带有声明，不能当成整份游戏的许可证。
+
+---
+
+## English
+
+**Yellow-paper talismans. Walk the lane.**
+
+纸符志 (working title) is a Republican-era Chinese folklore deckbuilder. It is in development, in the open. From the alley mouth you take the paper lane or turn onto the river street. Yang qi refills each turn and pays for cards. Sha qi stays with you, on a scale of 0 to 10. A TapTap campfire test and Steam Early Access are planned. There is no store page, and this repo has no store build.
+
+The pictures above are the game on `main`. The silent gif is one pass down the paper lane: map, paper-horse bridge, incense shop, well. That recording’s map draws neither the river street nor the storytelling stop. The first still is the current alley mouth, and the wide still under the grid is 说书.
+
+### What you can play
+
+One run, [`data/run/act_lane.json`](data/run/act_lane.json). No second act.
+
+- **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. They meet at the paper-horse bridge, and the road continues through the paper shop and the stone arch to the exit.
+- **River street.** The wharf (river lamp), reed mats, the ferry crossing (ferryman). Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
+- **19 cards, 6 enemies, 6 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书). 话本, 醒木, 货郎包, and 连台 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
+- **Incense shop.** You start with a little incense and earn more for winning a fight. Buy one of three talismans, or pay incense to pull a card out of the deck.
+- **Hit points carry.** Healing and damage follow you into the next fight. Only a restart refills them.
+
+Anything not built yet is in [ROADMAP.md](ROADMAP.md), not copied here.
+
+### Run it
+
+**Godot 4.3.** Open the project and press F5. The run starts at the alley mouth. With WebKitGTK 4.1 the HTML UI is embedded ([Godot WRY](addons/godot_wry/NOTICE.txt), MIT). Without it, a browser opens the local page and Godot still runs the rules.
+
+**Stills only.** Open [`ui/combat/index.html`](ui/combat/index.html). It does not play cards or change sha qi.
+
+`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling
+
+**Keys.**
+
+| Where | Key |
+| --- | --- |
+| Map | `1`–`9` choose a lit road, `R` restart |
+| Fight | `1`–`9` play a card, Space or Enter ends the turn |
+| Reward, event | `1`–`3` |
+| Incense shop | `1`–`3` buy, `X` then `1`–`9` pull a card, Space or Enter leaves |
+
+**Tests.** Godot 4.3 on your machine. GUT is vendored in `addons/gut/`.
+
+```bash
+godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
+```
+
+### Planned
+
+More cards, more enemies, a longer chapter, audio, a headless balance bot, and the TapTap and Steam packages. [ROADMAP.md](ROADMAP.md) is the list.
+
+Read [AGENTS.md](AGENTS.md) and [docs/combat-ui.md](docs/combat-ui.md) before changing rules or the UI. Type is locked in AGENTS.md section 7.
+
+There is no license at the repo root yet. The fonts and the two plugins carry their own notices. Those notices are not a license for the game.
