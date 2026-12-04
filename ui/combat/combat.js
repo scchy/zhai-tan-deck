@@ -98,6 +98,12 @@ function enemyArt(id) {
   if (id === "enemy_peddler") {
     return "assets/peddler.png";
   }
+  if (id === "enemy_wusheng") {
+    return "assets/wusheng.png";
+  }
+  if (id === "enemy_fisher") {
+    return "assets/fisher.png";
+  }
   return "assets/paper_doll.png";
 }
 
@@ -571,6 +577,10 @@ function boot() {
     still = "preview-ferry.json";
   } else if (frame === "story") {
     still = "preview-story.json";
+  } else if (frame === "stage") {
+    still = "preview-stage.json";
+  } else if (frame === "nets") {
+    still = "preview-nets.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

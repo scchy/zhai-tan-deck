@@ -1,0 +1,10 @@
+{
+  "id": "card_gong",
+  "name": "敲锣",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 7, "target": "selected_enemy" }
+  ]
+}

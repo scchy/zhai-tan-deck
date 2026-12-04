@@ -1,0 +1,8 @@
+{
+  "id": "enemy_wusheng",
+  "name": "武生",
+  "max_hp": 32,
+  "attack_damage": 11,
+  "defend_block": 4,
+  "intent_pattern": ["attack", "attack", "defend"]
+}

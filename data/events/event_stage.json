@@ -1,0 +1,30 @@
+{
+  "id": "event_stage",
+  "name": "戏台",
+  "text": "台口站着个武生。脸上的油彩还没干。",
+  "choices": [
+    {
+      "label": "看一出",
+      "text": "花 6 香火\n气血回复 8",
+      "effects": [
+        { "type": "incense", "value": -6 },
+        { "type": "heal", "value": 8 }
+      ]
+    },
+    {
+      "label": "讨一张脸谱",
+      "text": "花 9 香火\n添一张开脸",
+      "effects": [
+        { "type": "incense", "value": -9 },
+        { "type": "add_card", "card": "card_face_paint" }
+      ]
+    },
+    {
+      "label": "上台比划",
+      "text": "武生把枪横过来。",
+      "effects": [
+        { "type": "fight", "enemy": "res://data/enemies/enemy_wusheng.json" }
+      ]
+    }
+  ]
+}

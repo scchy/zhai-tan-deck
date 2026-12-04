@@ -65,9 +65,9 @@
 
 一条跑局，写在 [`data/run/act_lane.json`](data/run/act_lane.json)。没有第二幕。
 
-- **纸巷。** 纸扎巷或香烛铺，井台或土地龛，然后在纸马桥会合，经纸铺、石坊，出巷。
-- **河街。** 河埠打河灯，芦席，渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
-- **十九张牌，六个敌人，六处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎。遇见是井台、土地龛、纸铺、芦席、茶棚、说书。话本、醒木、货郎包、连台进奖励和香烛铺的牌池。开局那副牌没变。
+- **纸巷。** 纸扎巷或香烛铺，井台或土地龛。井台之后可以绕去戏台，或直接在纸马桥会合，经纸铺、石坊，出巷。
+- **河街。** 河埠打河灯，芦席。芦席之后可以绕去晒网，或直接去渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
+- **二十四张牌，八个敌人，八处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎、武生、渔人。遇见是井台、土地龛、纸铺、芦席、茶棚、说书、戏台、晒网。敲锣、撒网、开脸、补网、叫板进奖励和香烛铺的牌池。开局那副牌没变。货郎的立绘还不在仓库里。
 - **香烛铺。** 开局带一点香火，打赢再给。三张符里请一张，或花香火从牌组抽走一张。
 - **气血带着走。** 治疗和磕伤进下一场。只有重开才回到满血。
 
@@ -79,7 +79,7 @@
 
 **只看静帧。** 打开 [`ui/combat/index.html`](ui/combat/index.html)。不出牌，也不改煞气。
 
-`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书
+`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书 · `stage` 戏台 · `nets` 晒网
 
 **键。**
 
@@ -118,9 +118,9 @@ The pictures above are the game on `main`. The silent gif is one pass down the p
 
 One run, [`data/run/act_lane.json`](data/run/act_lane.json). No second act.
 
-- **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. They meet at the paper-horse bridge, and the road continues through the paper shop and the stone arch to the exit.
-- **River street.** The wharf (river lamp), reed mats, the ferry crossing (ferryman). Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
-- **19 cards, 6 enemies, 6 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书). 话本, 醒木, 货郎包, and 连台 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
+- **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. After the well you can detour to the opera stage, or go straight on. The roads meet at the paper-horse bridge, then the paper shop and the stone arch, and the exit.
+- **River street.** The wharf (river lamp), then the reed mats. After the mats you can detour to the drying nets, or go straight to the ferry crossing. Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
+- **24 cards, 8 enemies, 8 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎), opera warrior (武生), fisher (渔人). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书), opera stage (戏台), drying nets (晒网). 敲锣, 撒网, 开脸, 补网, and 叫板 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
 - **Incense shop.** You start with a little incense and earn more for winning a fight. Buy one of three talismans, or pay incense to pull a card out of the deck.
 - **Hit points carry.** Healing and damage follow you into the next fight. Only a restart refills them.
 
@@ -132,7 +132,7 @@ Anything not built yet is in [ROADMAP.md](ROADMAP.md), not copied here.
 
 **Stills only.** Open [`ui/combat/index.html`](ui/combat/index.html). It does not play cards or change sha qi.
 
-`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling
+`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling · `stage` opera stage · `nets` drying nets
 
 **Keys.**
 

@@ -1,0 +1,12 @@
+{
+  "id": "card_opera_shout",
+  "name": "叫板",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 3, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "weak", "value": 1, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "vulnerable", "value": 1, "target": "selected_enemy" }
+  ]
+}
