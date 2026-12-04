@@ -48,11 +48,27 @@
 				"to": "horse"
 			},
 			{
+				"from": "well",
+				"to": "stage"
+			},
+			{
+				"from": "stage",
+				"to": "horse"
+			},
+			{
 				"from": "niche",
 				"to": "horse"
 			},
 			{
 				"from": "reed",
+				"to": "ferry"
+			},
+			{
+				"from": "reed",
+				"to": "nets"
+			},
+			{
+				"from": "nets",
 				"to": "ferry"
 			},
 			{
@@ -143,6 +159,17 @@
 			{
 				"column": 2,
 				"enemyName": "",
+				"id": "stage",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "戏台",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 2,
+				"enemyName": "",
 				"id": "niche",
 				"incense": 0,
 				"key": 0,
@@ -160,6 +187,17 @@
 				"kind": "event",
 				"name": "芦席",
 				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 5,
+				"enemyName": "",
+				"id": "nets",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "晒网",
+				"row": 0,
 				"state": "locked"
 			},
 			{

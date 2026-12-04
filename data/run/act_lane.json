@@ -46,6 +46,15 @@
       "column": 2,
       "row": 0,
       "event": "res://data/events/event_well.json",
+      "next": ["horse", "stage"]
+    },
+    {
+      "id": "stage",
+      "name": "戏台",
+      "kind": "event",
+      "column": 2,
+      "row": 1,
+      "event": "res://data/events/event_stage.json",
       "next": ["horse"]
     },
     {
@@ -64,6 +73,15 @@
       "column": 4,
       "row": 2,
       "event": "res://data/events/event_reed.json",
+      "next": ["ferry", "nets"]
+    },
+    {
+      "id": "nets",
+      "name": "晒网",
+      "kind": "event",
+      "column": 5,
+      "row": 0,
+      "event": "res://data/events/event_nets.json",
       "next": ["ferry"]
     },
     {

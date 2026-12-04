@@ -1,0 +1,29 @@
+{
+  "id": "event_nets",
+  "name": "晒网",
+  "text": "河滩上晾着渔网。渔人蹲在旁边补眼。",
+  "choices": [
+    {
+      "label": "帮他补两针",
+      "text": "得 8 香火",
+      "effects": [
+        { "type": "incense", "value": 8 }
+      ]
+    },
+    {
+      "label": "买一张网",
+      "text": "花 7 香火\n添一张撒网",
+      "effects": [
+        { "type": "incense", "value": -7 },
+        { "type": "add_card", "card": "card_cast_net" }
+      ]
+    },
+    {
+      "label": "把网掀了",
+      "text": "渔人站起来。",
+      "effects": [
+        { "type": "fight", "enemy": "res://data/enemies/enemy_fisher.json" }
+      ]
+    }
+  ]
+}
