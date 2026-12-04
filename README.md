@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub>八秒，无声。纸巷这一轮：地图、纸马桥、香烛铺、井台。录屏里的地图还只有纸巷。两条路并在一起的巷口，是下面第一张，从当前 main 导出。</sub>
+  <sub>八秒，无声。纸巷这一轮：地图、纸马桥、香烛铺、井台。录屏里的地图还只有纸巷，也没有说书。下面第一张是当前巷口，从 main 导出。</sub>
 </p>
 
 ## 画面
@@ -22,7 +22,7 @@
   <tr>
     <td width="50%" valign="top">
       <img src="docs/images/map.jpg" alt="巷口地图：纸巷与河街" width="100%">
-      <p><b>巷口</b><br>上边纸巷，河埠进河街。<br><sub>Alley mouth. Paper lane on top, river street through the wharf.</sub></p>
+      <p><b>巷口</b><br>上边纸巷，河埠进河街。渡口之后，说书和茶棚一起亮。<br><sub>Alley mouth. Paper lane on top, river street through the wharf. After the ferry, storytelling and the tea stall both light.</sub></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/combat-horse.jpg" alt="纸马桥，旅人对纸马" width="100%">
@@ -51,6 +51,14 @@
   </tr>
 </table>
 
+<p align="center">
+  <img src="docs/images/event-story.jpg" width="880" alt="说书：听一段、买一本，或掀他的筐">
+</p>
+
+<p align="center">
+  <sub>说书。打完摆渡人之后和茶棚一起亮，可以跳过。茶棚仍通往出巷。掀筐会打货郎；仓库里还没有货郎立绘。<br>Storytelling, after the ferryman, lit together with the tea stall. You can skip it. The tea stall still leaves the lane. Overturning the basket fights the peddler. That portrait is not in the repo yet.</sub>
+</p>
+
 静帧是浏览器里的画面。右上角那一行写着：出牌和煞气只在 Godot 里算。
 
 ## 现在能玩
@@ -58,8 +66,8 @@
 一条跑局，写在 [`data/run/act_lane.json`](data/run/act_lane.json)。没有第二幕。
 
 - **纸巷。** 纸扎巷或香烛铺，井台或土地龛，然后在纸马桥会合，经纸铺、石坊，出巷。
-- **河街。** 河埠打河灯，芦席，渡口打摆渡人，茶棚，然后同一个出巷。
-- **十五张牌，五个敌人，五处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人。遇见是井台、土地龛、纸铺、芦席、茶棚。
+- **河街。** 河埠打河灯，芦席，渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
+- **十九张牌，六个敌人，六处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎。遇见是井台、土地龛、纸铺、芦席、茶棚、说书。话本、醒木、货郎包、连台进奖励和香烛铺的牌池。开局那副牌没变。
 - **香烛铺。** 开局带一点香火，打赢再给。三张符里请一张，或花香火从牌组抽走一张。
 - **气血带着走。** 治疗和磕伤进下一场。只有重开才回到满血。
 
@@ -71,7 +79,7 @@
 
 **只看静帧。** 打开 [`ui/combat/index.html`](ui/combat/index.html)。不出牌，也不改煞气。
 
-`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人
+`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书
 
 **键。**
 
@@ -104,15 +112,15 @@ godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 
 纸符志 (working title) is a Republican-era Chinese folklore deckbuilder. It is in development, in the open. From the alley mouth you take the paper lane or turn onto the river street. Yang qi refills each turn and pays for cards. Sha qi stays with you, on a scale of 0 to 10. A TapTap campfire test and Steam Early Access are planned. There is no store page, and this repo has no store build.
 
-The pictures above are the game on `main`. The silent gif is one pass down the paper lane: map, paper-horse bridge, incense shop, well. That recording’s map does not yet draw the river street. The first still does. It was exported from the current map.
+The pictures above are the game on `main`. The silent gif is one pass down the paper lane: map, paper-horse bridge, incense shop, well. That recording’s map draws neither the river street nor the storytelling stop. The first still is the current alley mouth, and the wide still under the grid is 说书.
 
 ### What you can play
 
 One run, [`data/run/act_lane.json`](data/run/act_lane.json). No second act.
 
 - **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. They meet at the paper-horse bridge, and the road continues through the paper shop and the stone arch to the exit.
-- **River street.** The wharf (river lamp), reed mats, the ferry crossing (ferryman), the tea stall, then the same exit.
-- **15 cards, 5 enemies, 5 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman. Events: well, earth-god niche, paper shop, reed mats, tea stall.
+- **River street.** The wharf (river lamp), reed mats, the ferry crossing (ferryman). Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
+- **19 cards, 6 enemies, 6 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书). 话本, 醒木, 货郎包, and 连台 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
 - **Incense shop.** You start with a little incense and earn more for winning a fight. Buy one of three talismans, or pay incense to pull a card out of the deck.
 - **Hit points carry.** Healing and damage follow you into the next fight. Only a restart refills them.
 
@@ -124,7 +132,7 @@ Anything not built yet is in [ROADMAP.md](ROADMAP.md), not copied here.
 
 **Stills only.** Open [`ui/combat/index.html`](ui/combat/index.html). It does not play cards or change sha qi.
 
-`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman
+`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling
 
 **Keys.**
 

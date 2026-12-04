@@ -83,6 +83,53 @@ func test_new_cards_resolve_from_effects() -> void:
 	var gather: CardData = JsonLoader.load_card("res://data/cards/card_gather_sha.json")
 	assert_true(CardText.describe_card(gather).find("煞气 +3") >= 0)
 	assert_true(CardText.describe_card(gather).find("脆弱 1") >= 0)
+	var book: CardData = JsonLoader.load_card("res://data/cards/card_storybook.json")
+	assert_eq(book.card_name, "话本")
+	assert_eq(book.yang_cost, 2)
+	assert_eq(CardText.describe_card(book), "抽 3 张")
+	var gavel: CardData = JsonLoader.load_card("res://data/cards/card_gavel.json")
+	assert_true(CardText.describe_card(gavel).find("易伤 2") >= 0)
+	var bundle: CardData = JsonLoader.load_card("res://data/cards/card_bundle.json")
+	assert_eq(bundle.sha_delta, 0)
+	assert_true(CardText.describe_card(bundle).find("护体 5") >= 0)
+	assert_true(CardText.describe_card(bundle).find("煞气 +1") >= 0)
+	var serial: CardData = JsonLoader.load_card("res://data/cards/card_serial.json")
+	assert_eq(serial.card_name, "连台")
+	assert_eq(CardText.describe_card(serial), "伤害 9")
+
+
+func test_storytelling_is_optional_and_can_start_a_fight() -> void:
+	var run: RunSession = RunSession.new()
+	run.start_fight(1)
+	assert_true(run.travel(_open_index(run, "河埠")))
+	run.state.enemies[0].hp = 0
+	assert_true(run.end_player_turn())
+	assert_true(run.choose_reward(0))
+	assert_true(run.travel(_open_index(run, "芦席")))
+	assert_true(run.pick_choice(2))
+	assert_true(run.travel(_open_index(run, "渡口")))
+	run.state.enemies[0].hp = 0
+	assert_true(run.end_player_turn())
+	assert_true(run.choose_reward(0))
+	assert_eq(_open_index(run, "茶棚") >= 0, true)
+	assert_eq(_open_index(run, "说书") >= 0, true)
+	assert_eq(_open_index(run, "出巷"), -1)
+	assert_true(run.travel(_open_index(run, "说书")))
+	assert_eq(str((run.snapshot()["event"] as Dictionary)["title"]), "说书")
+	assert_true(run.pick_choice(2))
+	assert_eq(run.run_phase, RunSession.PHASE_FIGHT)
+	var peddler: Dictionary = run.snapshot()["enemy"]
+	assert_eq(str(peddler["id"]), "enemy_peddler")
+	assert_eq(str(peddler["name"]), "货郎")
+	assert_eq(str(peddler["intent"]), "defend")
+	assert_eq(int(peddler["intentValue"]), 11)
+	assert_eq(int(peddler["maxHp"]), 33)
+	run.state.enemies[0].hp = 0
+	assert_true(run.end_player_turn())
+	assert_true(run.choose_reward(0))
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "茶棚") >= 0, true)
+	assert_eq(_open_index(run, "说书"), -1)
 
 
 func _open_index(run: RunSession, node_name: String) -> int:
