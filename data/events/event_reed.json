@@ -1,0 +1,30 @@
+{
+  "id": "event_reed",
+  "name": "芦席",
+  "text": "河滩上晾着芦席。席角压着一盏没点着的河灯。",
+  "choices": [
+    {
+      "label": "点亮带走",
+      "text": "花 8 香火\n添一张河灯引",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_river_lamp" }
+      ]
+    },
+    {
+      "label": "坐下歇歇",
+      "text": "气血回复 8",
+      "effects": [
+        { "type": "heal", "value": 8 }
+      ]
+    },
+    {
+      "label": "丢回河里",
+      "text": "磕伤 4 点\n得 12 香火",
+      "effects": [
+        { "type": "damage", "value": 4 },
+        { "type": "incense", "value": 12 }
+      ]
+    }
+  ]
+}

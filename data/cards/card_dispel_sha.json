@@ -1,0 +1,10 @@
+{
+  "id": "card_dispel_sha",
+  "name": "散煞符",
+  "faction": "wulei",
+  "yang_cost": 1,
+  "sha_delta": -1,
+  "effects": [
+    { "type": "modify_sha", "value": -2 }
+  ]
+}

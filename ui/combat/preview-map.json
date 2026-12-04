@@ -3,7 +3,7 @@
 	"discardCount": 0,
 	"drawCount": 0,
 	"encounter": 0,
-	"encounterCount": 3,
+	"encounterCount": 4,
 	"enemy": {
 
 	},
@@ -28,6 +28,10 @@
 				"to": "shop"
 			},
 			{
+				"from": "gate",
+				"to": "wharf"
+			},
+			{
 				"from": "doll",
 				"to": "well"
 			},
@@ -36,12 +40,20 @@
 				"to": "niche"
 			},
 			{
+				"from": "wharf",
+				"to": "reed"
+			},
+			{
 				"from": "well",
 				"to": "horse"
 			},
 			{
 				"from": "niche",
 				"to": "horse"
+			},
+			{
+				"from": "reed",
+				"to": "end"
 			},
 			{
 				"from": "horse",
@@ -91,6 +103,17 @@
 				"state": "open"
 			},
 			{
+				"column": 1,
+				"enemyName": "河灯",
+				"id": "wharf",
+				"incense": 18,
+				"key": 3,
+				"kind": "combat",
+				"name": "河埠",
+				"row": 1,
+				"state": "open"
+			},
+			{
 				"column": 2,
 				"enemyName": "",
 				"id": "well",
@@ -109,6 +132,17 @@
 				"key": 0,
 				"kind": "event",
 				"name": "土地龛",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 4,
+				"enemyName": "",
+				"id": "reed",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "芦席",
 				"row": 2,
 				"state": "locked"
 			},

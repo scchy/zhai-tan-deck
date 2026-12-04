@@ -9,7 +9,7 @@
       "kind": "start",
       "column": 0,
       "row": 1,
-      "next": ["doll", "shop"]
+      "next": ["doll", "shop", "wharf"]
     },
     {
       "id": "doll",
@@ -30,6 +30,16 @@
       "next": ["niche"]
     },
     {
+      "id": "wharf",
+      "name": "河埠",
+      "kind": "combat",
+      "column": 1,
+      "row": 1,
+      "enemy": "res://data/enemies/enemy_river_lamp.json",
+      "incense": 18,
+      "next": ["reed"]
+    },
+    {
       "id": "well",
       "name": "井台",
       "kind": "event",
@@ -46,6 +56,15 @@
       "row": 2,
       "event": "res://data/events/event_niche.json",
       "next": ["horse"]
+    },
+    {
+      "id": "reed",
+      "name": "芦席",
+      "kind": "event",
+      "column": 4,
+      "row": 2,
+      "event": "res://data/events/event_reed.json",
+      "next": ["end"]
     },
     {
       "id": "horse",
