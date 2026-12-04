@@ -74,6 +74,15 @@
       "row": 2,
       "enemy": "res://data/enemies/enemy_ferryman.json",
       "incense": 14,
+      "next": ["tea", "story"]
+    },
+    {
+      "id": "story",
+      "name": "说书",
+      "kind": "event",
+      "column": 6,
+      "row": 0,
+      "event": "res://data/events/event_story.json",
       "next": ["tea"]
     },
     {
