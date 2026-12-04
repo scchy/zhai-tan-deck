@@ -1,0 +1,10 @@
+{
+  "id": "card_bamboo_pole",
+  "name": "竹篙",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 8, "target": "selected_enemy" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "event_tea",
+  "name": "茶棚",
+  "text": "渡口边支着茶棚。老板掀开壶盖，问你坐不坐。",
+  "choices": [
+    {
+      "label": "喝一碗",
+      "text": "花 4 香火\n气血回复 6",
+      "effects": [
+        { "type": "incense", "value": -4 },
+        { "type": "heal", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一把伞",
+      "text": "花 10 香火\n添一张油纸伞",
+      "effects": [
+        { "type": "incense", "value": -10 },
+        { "type": "add_card", "card": "card_oil_paper" }
+      ]
+    },
+    {
+      "label": "帮他撑船",
+      "text": "得 6 香火\n下一场脆弱 1",
+      "effects": [
+        { "type": "incense", "value": 6 },
+        { "type": "status", "status": "frail", "value": 1 }
+      ]
+    }
+  ]
+}

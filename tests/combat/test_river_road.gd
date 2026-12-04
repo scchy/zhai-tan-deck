@@ -32,6 +32,25 @@ func test_the_wharf_is_a_second_way_out() -> void:
 	assert_eq(run.player_hp, StarterEncounter.PLAYER_HP - 4)
 	assert_eq(run.incense, before + 12)
 	assert_eq(run.run_phase, RunSession.PHASE_MAP)
+	assert_eq(_open_index(run, "渡口") >= 0, true)
+	assert_eq(_open_index(run, "出巷"), -1)
+	assert_true(run.travel(_open_index(run, "渡口")))
+	var ferryman: Dictionary = run.snapshot()["enemy"]
+	assert_eq(str(ferryman["id"]), "enemy_ferryman")
+	assert_eq(str(ferryman["name"]), "摆渡人")
+	assert_eq(str(ferryman["intent"]), "attack")
+	assert_eq(int(ferryman["intentValue"]), 10)
+	assert_eq(int(ferryman["maxHp"]), 38)
+	run.state.enemies[0].hp = 0
+	assert_true(run.end_player_turn())
+	assert_eq(run.incense, before + 12 + 14)
+	assert_true(run.choose_reward(0))
+	assert_true(run.travel(_open_index(run, "茶棚")))
+	assert_eq(str((run.snapshot()["event"] as Dictionary)["title"]), "茶棚")
+	var tea_incense: int = run.incense
+	assert_true(run.pick_choice(2))
+	assert_eq(run.incense, tea_incense + 6)
+	assert_eq(run.run_phase, RunSession.PHASE_MAP)
 	assert_eq(_open_index(run, "出巷") >= 0, true)
 	assert_true(run.travel(_open_index(run, "出巷")))
 	assert_eq(run.run_phase, RunSession.PHASE_DONE)
@@ -53,6 +72,17 @@ func test_new_cards_resolve_from_effects() -> void:
 	var boat: CardData = JsonLoader.load_card("res://data/cards/card_paper_boat.json")
 	assert_true(CardText.describe_card(boat).find("伤害 4") >= 0)
 	assert_true(CardText.describe_card(boat).find("护体 4") >= 0)
+	var pole: CardData = JsonLoader.load_card("res://data/cards/card_bamboo_pole.json")
+	assert_eq(pole.card_name, "竹篙")
+	assert_eq(CardText.describe_card(pole), "伤害 8")
+	var umbrella: CardData = JsonLoader.load_card("res://data/cards/card_oil_paper.json")
+	assert_eq(CardText.describe_card(umbrella), "护体 9")
+	assert_eq(umbrella.yang_cost, 2)
+	var wave: CardData = JsonLoader.load_card("res://data/cards/card_weak_wave.json")
+	assert_true(CardText.describe_card(wave).find("虚弱 2") >= 0)
+	var gather: CardData = JsonLoader.load_card("res://data/cards/card_gather_sha.json")
+	assert_true(CardText.describe_card(gather).find("煞气 +3") >= 0)
+	assert_true(CardText.describe_card(gather).find("脆弱 1") >= 0)
 
 
 func _open_index(run: RunSession, node_name: String) -> int:

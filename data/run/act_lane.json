@@ -64,6 +64,25 @@
       "column": 4,
       "row": 2,
       "event": "res://data/events/event_reed.json",
+      "next": ["ferry"]
+    },
+    {
+      "id": "ferry",
+      "name": "渡口",
+      "kind": "combat",
+      "column": 5,
+      "row": 2,
+      "enemy": "res://data/enemies/enemy_ferryman.json",
+      "incense": 14,
+      "next": ["tea"]
+    },
+    {
+      "id": "tea",
+      "name": "茶棚",
+      "kind": "event",
+      "column": 6,
+      "row": 2,
+      "event": "res://data/events/event_tea.json",
       "next": ["end"]
     },
     {
