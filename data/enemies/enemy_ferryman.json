@@ -1,0 +1,8 @@
+{
+  "id": "enemy_ferryman",
+  "name": "摆渡人",
+  "max_hp": 38,
+  "attack_damage": 10,
+  "defend_block": 6,
+  "intent_pattern": ["attack", "defend", "attack"]
+}

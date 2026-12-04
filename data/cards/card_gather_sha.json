@@ -1,0 +1,11 @@
+{
+  "id": "card_gather_sha",
+  "name": "聚煞",
+  "faction": "wulei",
+  "yang_cost": 0,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": 3 },
+    { "type": "apply_status", "status": "frail", "value": 1, "target": "player" }
+  ]
+}

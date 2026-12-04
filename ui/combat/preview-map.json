@@ -3,7 +3,7 @@
 	"discardCount": 0,
 	"drawCount": 0,
 	"encounter": 0,
-	"encounterCount": 4,
+	"encounterCount": 5,
 	"enemy": {
 
 	},
@@ -53,6 +53,14 @@
 			},
 			{
 				"from": "reed",
+				"to": "ferry"
+			},
+			{
+				"from": "ferry",
+				"to": "tea"
+			},
+			{
+				"from": "tea",
 				"to": "end"
 			},
 			{
@@ -143,6 +151,28 @@
 				"key": 0,
 				"kind": "event",
 				"name": "芦席",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 5,
+				"enemyName": "摆渡人",
+				"id": "ferry",
+				"incense": 14,
+				"key": 0,
+				"kind": "combat",
+				"name": "渡口",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 6,
+				"enemyName": "",
+				"id": "tea",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "茶棚",
 				"row": 2,
 				"state": "locked"
 			},
