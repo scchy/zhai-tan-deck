@@ -201,10 +201,15 @@ func pick_choice(index: int) -> bool:
 		push_error("RunSession: that choice cannot be taken")
 		return false
 	var fight_path: String = ""
+	var finishing: bool = false
 	for i in effects.size():
 		var effect: Dictionary = effects[i]
-		if str(effect["type"]) == RoadEvent.EFFECT_FIGHT:
+		var effect_type: String = str(effect["type"])
+		if effect_type == RoadEvent.EFFECT_FIGHT:
 			fight_path = str(effect["enemy"])
+			continue
+		if effect_type == RoadEvent.EFFECT_FINISH:
+			finishing = true
 			continue
 		if not _apply_effect(effect):
 			return false
@@ -216,6 +221,13 @@ func pick_choice(index: int) -> bool:
 			return true
 	if not fight_path.is_empty():
 		return _begin_encounter(fight_path, str(_road.node(_current_id)["name"]))
+	if finishing:
+		if not _cleared.has(_current_id):
+			_cleared.append(_current_id)
+		run_phase = PHASE_DONE
+		run_result = "victory"
+		_log("出了这条巷")
+		return true
 	_return_to_map()
 	_log("离开%s" % here.title)
 	return true

@@ -53,6 +53,8 @@ func test_the_wharf_is_a_second_way_out() -> void:
 	assert_eq(run.run_phase, RunSession.PHASE_MAP)
 	assert_eq(_open_index(run, "出巷") >= 0, true)
 	assert_true(run.travel(_open_index(run, "出巷")))
+	assert_eq(run.run_phase, RunSession.PHASE_EVENT)
+	assert_true(run.pick_choice(0))
 	assert_eq(run.run_phase, RunSession.PHASE_DONE)
 	assert_eq(str(run.snapshot()["result"]), "victory")
 

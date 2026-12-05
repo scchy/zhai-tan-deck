@@ -11,6 +11,7 @@ const EFFECT_REMOVE: String = "remove_card"
 const EFFECT_TRANSFORM: String = "transform"
 const EFFECT_STATUS: String = "status"
 const EFFECT_FIGHT: String = "fight"
+const EFFECT_FINISH: String = "finish"
 
 var event_id: String = ""
 var title: String = ""
@@ -84,6 +85,9 @@ func _choice_from_dict(data: Dictionary, context: String) -> Dictionary:
 		if effect.is_empty():
 			return {}
 		effects.append(effect)
+	if _mixes_fight_and_finish(effects):
+		push_error("%s cannot both fight and finish" % context)
+		return {}
 	var choice: Dictionary = {}
 	choice["label"] = str(label_raw)
 	choice["text"] = str(text_raw)
@@ -132,6 +136,8 @@ func _effect_from_dict(data: Dictionary, context: String) -> Dictionary:
 		effect["status"] = status_id
 		effect["value"] = int(stacks_raw)
 		return effect
+	if effect_type == EFFECT_FINISH:
+		return effect
 	if effect_type == EFFECT_FIGHT:
 		var enemy_raw: Variant = JsonReader.require_string(data, "enemy", context)
 		if enemy_raw == null:
@@ -144,6 +150,18 @@ func _effect_from_dict(data: Dictionary, context: String) -> Dictionary:
 		return effect
 	push_error("%s unknown effect type '%s'" % [context, effect_type])
 	return {}
+
+
+func _mixes_fight_and_finish(effects: Array[Dictionary]) -> bool:
+	var fighting: bool = false
+	var finishing: bool = false
+	for i in effects.size():
+		var effect_type: String = str(effects[i]["type"])
+		if effect_type == EFFECT_FIGHT:
+			fighting = true
+		elif effect_type == EFFECT_FINISH:
+			finishing = true
+	return fighting and finishing
 
 
 func _known_status(status_id: String) -> bool:

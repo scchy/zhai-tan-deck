@@ -4,7 +4,7 @@ extends GutTest
 func test_directory_load_is_read_only_via_clones() -> void:
 	var db: CardDB = CardDB.new()
 	var loaded: int = db.load_directory("res://data/cards")
-	assert_eq(loaded, 29)
+	assert_eq(loaded, 34)
 	assert_true(db.has_card("card_fire_talisman"))
 	var first: CardData = db.get_card("card_fire_talisman")
 	first.yang_cost = 99

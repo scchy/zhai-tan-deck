@@ -1,0 +1,32 @@
+{
+  "id": "event_exit",
+  "name": "出巷",
+  "text": "巷到头了。石坊和茶棚都在身后，外头的光比进来时白。",
+  "choices": [
+    {
+      "label": "歇口气",
+      "text": "气血回复 8\n出了这条巷",
+      "effects": [
+        { "type": "heal", "value": 8 },
+        { "type": "finish" }
+      ]
+    },
+    {
+      "label": "折一张路引",
+      "text": "添一张路引\n出了这条巷",
+      "effects": [
+        { "type": "add_card", "card": "card_road_pass" },
+        { "type": "finish" }
+      ]
+    },
+    {
+      "label": "撒一把余香",
+      "text": "花 6 香火\n气血回复 12\n出了这条巷",
+      "effects": [
+        { "type": "incense", "value": -6 },
+        { "type": "heal", "value": 12 },
+        { "type": "finish" }
+      ]
+    }
+  ]
+}

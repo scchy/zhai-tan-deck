@@ -162,9 +162,10 @@
     {
       "id": "end",
       "name": "出巷",
-      "kind": "end",
+      "kind": "event",
       "column": 6,
       "row": 1,
+      "event": "res://data/events/event_exit.json",
       "next": []
     }
   ]
