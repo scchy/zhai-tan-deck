@@ -1,0 +1,29 @@
+{
+  "id": "event_drums",
+  "name": "锣鼓",
+  "text": "桥头有人敲锣。台还没开，锣先响了。",
+  "choices": [
+    {
+      "label": "听两声",
+      "text": "得 6 香火",
+      "effects": [
+        { "type": "incense", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一面响锣",
+      "text": "花 8 香火\n添一张响锣",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_loud_gong" }
+      ]
+    },
+    {
+      "label": "跟他比手",
+      "text": "锣手把槌子横过来。",
+      "effects": [
+        { "type": "fight", "enemy": "res://data/enemies/enemy_gonger.json" }
+      ]
+    }
+  ]
+}

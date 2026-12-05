@@ -1,0 +1,10 @@
+{
+  "id": "card_salt_fish",
+  "name": "咸鱼",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "apply_status", "status": "frail", "value": 2, "target": "selected_enemy" }
+  ]
+}

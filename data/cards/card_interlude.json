@@ -1,0 +1,11 @@
+{
+  "id": "card_interlude",
+  "name": "过场",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "draw", "value": 2 },
+    { "type": "block", "value": 2, "target": "player" }
+  ]
+}

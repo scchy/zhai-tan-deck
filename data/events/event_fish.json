@@ -1,0 +1,29 @@
+{
+  "id": "event_fish",
+  "name": "鱼市",
+  "text": "桥下滩上摆着鱼筐。筐沿是干的，人是醒的。",
+  "choices": [
+    {
+      "label": "帮着搬筐",
+      "text": "得 7 香火",
+      "effects": [
+        { "type": "incense", "value": 7 }
+      ]
+    },
+    {
+      "label": "买一包鱼干",
+      "text": "花 6 香火\n添一张鱼干",
+      "effects": [
+        { "type": "incense", "value": -6 },
+        { "type": "add_card", "card": "card_dried_fish" }
+      ]
+    },
+    {
+      "label": "掀开鱼筐",
+      "text": "鱼贩抄起扁担。",
+      "effects": [
+        { "type": "fight", "enemy": "res://data/enemies/enemy_fishmonger.json" }
+      ]
+    }
+  ]
+}

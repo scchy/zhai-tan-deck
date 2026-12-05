@@ -68,6 +68,10 @@
 				"to": "nets"
 			},
 			{
+				"from": "reed",
+				"to": "fish"
+			},
+			{
 				"from": "nets",
 				"to": "ferry"
 			},
@@ -88,8 +92,20 @@
 				"to": "end"
 			},
 			{
+				"from": "drums",
+				"to": "stall"
+			},
+			{
+				"from": "fish",
+				"to": "ferry"
+			},
+			{
 				"from": "horse",
 				"to": "stall"
+			},
+			{
+				"from": "horse",
+				"to": "drums"
 			},
 			{
 				"from": "stall",
@@ -230,6 +246,28 @@
 				"key": 0,
 				"kind": "event",
 				"name": "茶棚",
+				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 3,
+				"enemyName": "",
+				"id": "drums",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "锣鼓",
+				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 3,
+				"enemyName": "",
+				"id": "fish",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "鱼市",
 				"row": 2,
 				"state": "locked"
 			},
