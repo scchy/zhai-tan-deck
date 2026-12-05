@@ -73,7 +73,7 @@
       "column": 4,
       "row": 2,
       "event": "res://data/events/event_reed.json",
-      "next": ["ferry", "nets"]
+      "next": ["ferry", "nets", "fish"]
     },
     {
       "id": "nets",
@@ -113,6 +113,24 @@
       "next": ["end"]
     },
     {
+      "id": "drums",
+      "name": "锣鼓",
+      "kind": "event",
+      "column": 3,
+      "row": 0,
+      "event": "res://data/events/event_drums.json",
+      "next": ["stall"]
+    },
+    {
+      "id": "fish",
+      "name": "鱼市",
+      "kind": "event",
+      "column": 3,
+      "row": 2,
+      "event": "res://data/events/event_fish.json",
+      "next": ["ferry"]
+    },
+    {
       "id": "horse",
       "name": "纸马桥",
       "kind": "combat",
@@ -120,7 +138,7 @@
       "row": 1,
       "enemy": "res://data/enemies/enemy_paper_horse.json",
       "incense": 16,
-      "next": ["stall"]
+      "next": ["stall", "drums"]
     },
     {
       "id": "stall",

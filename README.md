@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub>八秒，无声。纸巷这一轮：地图、纸马桥、香烛铺、井台。录屏里的地图还只有纸巷，也没有说书。下面第一张是当前巷口，从 main 导出。</sub>
+  <sub>八秒，无声。纸巷这一轮：地图、纸马桥、香烛铺、井台。录屏里的地图还只有纸巷，没有河街，也没有说书、戏台、晒网。下面第一张是当前巷口。</sub>
 </p>
 
 ## 画面
@@ -22,7 +22,7 @@
   <tr>
     <td width="50%" valign="top">
       <img src="docs/images/map.jpg" alt="巷口地图：纸巷与河街" width="100%">
-      <p><b>巷口</b><br>上边纸巷，河埠进河街。渡口之后，说书和茶棚一起亮。<br><sub>Alley mouth. Paper lane on top, river street through the wharf. After the ferry, storytelling and the tea stall both light.</sub></p>
+      <p><b>巷口</b><br>上边纸巷，河埠进河街。纸马桥上可以绕去锣鼓，芦席后可以绕去晒网或鱼市。<br><sub>Alley mouth. Paper lane on top, river street through the wharf. After the horse bridge you can detour to the gongs; after the reed mats, the nets or the fish market.</sub></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/combat-horse.jpg" alt="纸马桥，旅人对纸马" width="100%">
@@ -49,6 +49,26 @@
       <p><b>渡口</b><br>过河要打摆渡人。<br><sub>The crossing. The ferryman is the fight.</sub></p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/event-stage.jpg" alt="戏台，三选一" width="100%">
+      <p><b>戏台</b><br>井台之后可以绕去，也可以直接去纸马桥。<br><sub>Opera stage, after the well. You can skip it and go straight to the bridge.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/event-nets.jpg" alt="晒网，三选一" width="100%">
+      <p><b>晒网</b><br>芦席之后可以绕去，也可以直接去渡口。<br><sub>Drying nets, after the reed mats. You can skip them and go straight to the ferry.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/event-drums.jpg" alt="锣鼓，三选一" width="100%">
+      <p><b>锣鼓</b><br>纸马桥之后可以绕去，也可以直接去纸铺。<br><sub>Gongs, after the paper-horse bridge. You can skip them and go straight to the paper shop.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/event-fish.jpg" alt="鱼市，三选一" width="100%">
+      <p><b>鱼市</b><br>芦席之后可以绕去，也可以直接去渡口。<br><sub>Fish market, after the reed mats. You can skip it and go straight to the ferry.</sub></p>
+    </td>
+  </tr>
 </table>
 
 <p align="center">
@@ -65,9 +85,9 @@
 
 一条跑局，写在 [`data/run/act_lane.json`](data/run/act_lane.json)。没有第二幕。
 
-- **纸巷。** 纸扎巷或香烛铺，井台或土地龛。井台之后可以绕去戏台，或直接在纸马桥会合，经纸铺、石坊，出巷。
-- **河街。** 河埠打河灯，芦席。芦席之后可以绕去晒网，或直接去渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
-- **二十四张牌，八个敌人，八处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎、武生、渔人。遇见是井台、土地龛、纸铺、芦席、茶棚、说书、戏台、晒网。敲锣、撒网、开脸、补网、叫板进奖励和香烛铺的牌池。开局那副牌没变。货郎的立绘还不在仓库里。
+- **纸巷。** 纸扎巷或香烛铺，井台或土地龛。井台之后可以绕去戏台。纸马桥之后可以绕去锣鼓，或直接去纸铺，再经石坊出巷。
+- **河街。** 河埠打河灯，芦席。芦席之后可以绕去晒网或鱼市，或直接去渡口打摆渡人。然后说书和茶棚一起亮。说书可以听一段、买一本话本，或跟货郎打，也可以不听。茶棚仍是出巷。
+- **二十九张牌，十个敌人，十处遇见。** 敌人是纸扎童子、纸马、石敢当、河灯、摆渡人、货郎、武生、渔人、锣手、鱼贩。遇见是井台、土地龛、纸铺、芦席、茶棚、说书、戏台、晒网、锣鼓、鱼市。响锣、鱼干、铜锣、咸鱼、过场进奖励和香烛铺的牌池。开局那副牌没变。货郎的立绘还不在仓库里。
 - **香烛铺。** 开局带一点香火，打赢再给。三张符里请一张，或花香火从牌组抽走一张。
 - **气血带着走。** 治疗和磕伤进下一场。只有重开才回到满血。
 
@@ -79,7 +99,7 @@
 
 **只看静帧。** 打开 [`ui/combat/index.html`](ui/combat/index.html)。不出牌，也不改煞气。
 
-`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书 · `stage` 戏台 · `nets` 晒网
+`?frame=map` 巷口 · `shop` 香烛铺 · `event` 井台 · `river` 河灯 · `ferry` 摆渡人 · `story` 说书 · `stage` 戏台 · `nets` 晒网 · `drums` 锣鼓 · `fish` 鱼市
 
 **键。**
 
@@ -112,15 +132,15 @@ godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 
 纸符志 (working title) is a Republican-era Chinese folklore deckbuilder. It is in development, in the open. From the alley mouth you take the paper lane or turn onto the river street. Yang qi refills each turn and pays for cards. Sha qi stays with you, on a scale of 0 to 10. A TapTap campfire test and Steam Early Access are planned. There is no store page, and this repo has no store build.
 
-The pictures above are the game on `main`. The silent gif is one pass down the paper lane: map, paper-horse bridge, incense shop, well. That recording’s map draws neither the river street nor the storytelling stop. The first still is the current alley mouth, and the wide still under the grid is 说书.
+The pictures above are the game on `main`. The silent gif is one pass down the paper lane: map, paper-horse bridge, incense shop, well. That recording’s map draws neither the river street nor 说书, 戏台, or 晒网. The first still is the current alley mouth, and the wide still under the grid is 说书.
 
 ### What you can play
 
 One run, [`data/run/act_lane.json`](data/run/act_lane.json). No second act.
 
-- **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. After the well you can detour to the opera stage, or go straight on. The roads meet at the paper-horse bridge, then the paper shop and the stone arch, and the exit.
-- **River street.** The wharf (river lamp), then the reed mats. After the mats you can detour to the drying nets, or go straight to the ferry crossing. Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
-- **24 cards, 8 enemies, 8 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎), opera warrior (武生), fisher (渔人). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书), opera stage (戏台), drying nets (晒网). 敲锣, 撒网, 开脸, 补网, and 叫板 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
+- **Paper lane.** Paper-doll alley or the incense shop, then the well or the earth-god niche. After the well you can detour to the opera stage. After the paper-horse bridge you can detour to the gongs (锣鼓), or go straight to the paper shop, the stone arch, and the exit.
+- **River street.** The wharf (river lamp), then the reed mats. After the mats you can detour to the drying nets or the fish market (鱼市), or go straight to the ferry crossing. Storytelling and the tea stall then light together. At 说书 you can listen, buy a 话本, or fight the peddler, or you can skip it. The tea stall still leads to the exit.
+- **29 cards, 10 enemies, 10 events.** Enemies: paper doll, paper horse, 石敢当 (Shigandang), river lamp, ferryman, peddler (货郎), opera warrior (武生), fisher (渔人), gong player (锣手), fish seller (鱼贩). Events: well, earth-god niche, paper shop, reed mats, tea stall, storytelling (说书), opera stage (戏台), drying nets (晒网), gongs (锣鼓), fish market (鱼市). 响锣, 鱼干, 铜锣, 咸鱼, and 过场 are in the reward and shop pools. The starter deck is unchanged. The peddler portrait is not in the repo yet.
 - **Incense shop.** You start with a little incense and earn more for winning a fight. Buy one of three talismans, or pay incense to pull a card out of the deck.
 - **Hit points carry.** Healing and damage follow you into the next fight. Only a restart refills them.
 
@@ -132,7 +152,7 @@ Anything not built yet is in [ROADMAP.md](ROADMAP.md), not copied here.
 
 **Stills only.** Open [`ui/combat/index.html`](ui/combat/index.html). It does not play cards or change sha qi.
 
-`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling · `stage` opera stage · `nets` drying nets
+`?frame=map` alley · `shop` incense shop · `event` well · `river` river lamp · `ferry` ferryman · `story` storytelling · `stage` opera stage · `nets` drying nets · `drums` gongs · `fish` fish market
 
 **Keys.**
 

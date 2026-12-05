@@ -104,6 +104,12 @@ function enemyArt(id) {
   if (id === "enemy_fisher") {
     return "assets/fisher.png";
   }
+  if (id === "enemy_gonger") {
+    return "assets/gonger.png";
+  }
+  if (id === "enemy_fishmonger") {
+    return "assets/fishmonger.png";
+  }
   return "assets/paper_doll.png";
 }
 
@@ -581,6 +587,10 @@ function boot() {
     still = "preview-stage.json";
   } else if (frame === "nets") {
     still = "preview-nets.json";
+  } else if (frame === "drums") {
+    still = "preview-drums.json";
+  } else if (frame === "fish") {
+    still = "preview-fish.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

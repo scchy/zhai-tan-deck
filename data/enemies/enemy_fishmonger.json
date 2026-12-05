@@ -1,0 +1,8 @@
+{
+  "id": "enemy_fishmonger",
+  "name": "鱼贩",
+  "max_hp": 36,
+  "attack_damage": 12,
+  "defend_block": 3,
+  "intent_pattern": ["attack", "defend", "attack"]
+}
