@@ -591,6 +591,8 @@ function boot() {
     still = "preview-drums.json";
   } else if (frame === "fish") {
     still = "preview-fish.json";
+  } else if (frame === "exit") {
+    still = "preview-exit.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

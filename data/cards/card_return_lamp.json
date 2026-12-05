@@ -1,0 +1,11 @@
+{
+  "id": "card_return_lamp",
+  "name": "回灯",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 3, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "weak", "value": 2, "target": "selected_enemy" }
+  ]
+}

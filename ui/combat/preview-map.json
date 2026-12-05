@@ -310,7 +310,7 @@
 				"id": "end",
 				"incense": 0,
 				"key": 0,
-				"kind": "end",
+				"kind": "event",
 				"name": "出巷",
 				"row": 1,
 				"state": "locked"

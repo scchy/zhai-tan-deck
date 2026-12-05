@@ -1,0 +1,11 @@
+{
+  "id": "card_send_off",
+  "name": "送神",
+  "faction": "wulei",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": 2 },
+    { "type": "block", "value": 2, "target": "player" }
+  ]
+}
