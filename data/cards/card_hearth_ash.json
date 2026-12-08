@@ -1,0 +1,11 @@
+{
+  "id": "card_hearth_ash",
+  "name": "炉灰",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": -1 },
+    { "type": "apply_status", "status": "weak", "value": 2, "target": "selected_enemy" }
+  ]
+}

@@ -132,7 +132,15 @@
 				"to": "lantern"
 			},
 			{
+				"from": "sill",
+				"to": "hearth"
+			},
+			{
 				"from": "lantern",
+				"to": "end"
+			},
+			{
+				"from": "hearth",
 				"to": "end"
 			}
 		],
@@ -355,6 +363,17 @@
 				"kind": "event",
 				"name": "灯下",
 				"row": 0,
+				"state": "locked"
+			},
+			{
+				"column": 7,
+				"enemyName": "",
+				"id": "hearth",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "炉边",
+				"row": 2,
 				"state": "locked"
 			},
 			{
