@@ -1,0 +1,29 @@
+{
+  "id": "event_sill",
+  "name": "门槛",
+  "text": "出巷前有一道石门槛。有人坐在上面纳鞋底。",
+  "choices": [
+    {
+      "label": "坐下歇脚",
+      "text": "气血回复 6",
+      "effects": [
+        { "type": "heal", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一双布鞋",
+      "text": "花 8 香火\n添一张布鞋",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_cloth_shoe" }
+      ]
+    },
+    {
+      "label": "跨过去",
+      "text": "得 5 香火",
+      "effects": [
+        { "type": "incense", "value": 5 }
+      ]
+    }
+  ]
+}

@@ -93,7 +93,7 @@
 			},
 			{
 				"from": "tea",
-				"to": "end"
+				"to": "sill"
 			},
 			{
 				"from": "willow",
@@ -121,6 +121,10 @@
 			},
 			{
 				"from": "stone",
+				"to": "sill"
+			},
+			{
+				"from": "sill",
 				"to": "end"
 			}
 		],
@@ -325,6 +329,17 @@
 			},
 			{
 				"column": 6,
+				"enemyName": "",
+				"id": "sill",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "门槛",
+				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 7,
 				"enemyName": "",
 				"id": "end",
 				"incense": 0,
