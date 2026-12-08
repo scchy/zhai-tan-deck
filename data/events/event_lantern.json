@@ -1,0 +1,29 @@
+{
+  "id": "event_lantern",
+  "name": "灯下",
+  "text": "门槛外面有人在挂灯。灯笼还是白的。",
+  "choices": [
+    {
+      "label": "帮他挂上",
+      "text": "得 6 香火",
+      "effects": [
+        { "type": "incense", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一盏纸灯",
+      "text": "花 8 香火\n添一张纸灯",
+      "effects": [
+        { "type": "incense", "value": -8 },
+        { "type": "add_card", "card": "card_paper_lantern" }
+      ]
+    },
+    {
+      "label": "就着灯暖手",
+      "text": "气血回复 5",
+      "effects": [
+        { "type": "heal", "value": 5 }
+      ]
+    }
+  ]
+}

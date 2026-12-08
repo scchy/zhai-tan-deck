@@ -597,6 +597,8 @@ function boot() {
     still = "preview-willow.json";
   } else if (frame === "sill") {
     still = "preview-sill.json";
+  } else if (frame === "lantern") {
+    still = "preview-lantern.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

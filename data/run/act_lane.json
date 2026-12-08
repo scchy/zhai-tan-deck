@@ -175,6 +175,15 @@
       "column": 6,
       "row": 1,
       "event": "res://data/events/event_sill.json",
+      "next": ["end", "lantern"]
+    },
+    {
+      "id": "lantern",
+      "name": "灯下",
+      "kind": "event",
+      "column": 7,
+      "row": 0,
+      "event": "res://data/events/event_lantern.json",
       "next": ["end"]
     },
     {

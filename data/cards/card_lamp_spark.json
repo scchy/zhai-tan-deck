@@ -1,0 +1,11 @@
+{
+  "id": "card_lamp_spark",
+  "name": "灯花",
+  "faction": "wulei",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": 1 },
+    { "type": "damage", "value": 4, "target": "selected_enemy" }
+  ]
+}

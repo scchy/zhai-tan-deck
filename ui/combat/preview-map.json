@@ -126,6 +126,14 @@
 			{
 				"from": "sill",
 				"to": "end"
+			},
+			{
+				"from": "sill",
+				"to": "lantern"
+			},
+			{
+				"from": "lantern",
+				"to": "end"
 			}
 		],
 		"nodes": [
@@ -336,6 +344,17 @@
 				"kind": "event",
 				"name": "门槛",
 				"row": 1,
+				"state": "locked"
+			},
+			{
+				"column": 7,
+				"enemyName": "",
+				"id": "lantern",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "灯下",
+				"row": 0,
 				"state": "locked"
 			},
 			{
