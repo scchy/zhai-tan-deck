@@ -72,6 +72,10 @@
 				"to": "fish"
 			},
 			{
+				"from": "reed",
+				"to": "willow"
+			},
+			{
 				"from": "nets",
 				"to": "ferry"
 			},
@@ -90,6 +94,10 @@
 			{
 				"from": "tea",
 				"to": "end"
+			},
+			{
+				"from": "willow",
+				"to": "ferry"
 			},
 			{
 				"from": "drums",
@@ -247,6 +255,17 @@
 				"kind": "event",
 				"name": "茶棚",
 				"row": 2,
+				"state": "locked"
+			},
+			{
+				"column": 4,
+				"enemyName": "",
+				"id": "willow",
+				"incense": 0,
+				"key": 0,
+				"kind": "event",
+				"name": "柳荫",
+				"row": 0,
 				"state": "locked"
 			},
 			{

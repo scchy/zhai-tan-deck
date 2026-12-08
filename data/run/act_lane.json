@@ -73,7 +73,7 @@
       "column": 4,
       "row": 2,
       "event": "res://data/events/event_reed.json",
-      "next": ["ferry", "nets", "fish"]
+      "next": ["ferry", "nets", "fish", "willow"]
     },
     {
       "id": "nets",
@@ -111,6 +111,15 @@
       "row": 2,
       "event": "res://data/events/event_tea.json",
       "next": ["end"]
+    },
+    {
+      "id": "willow",
+      "name": "柳荫",
+      "kind": "event",
+      "column": 4,
+      "row": 0,
+      "event": "res://data/events/event_willow.json",
+      "next": ["ferry"]
     },
     {
       "id": "drums",

@@ -1,0 +1,11 @@
+{
+  "id": "card_catkin",
+  "name": "柳絮",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "modify_sha", "value": -2 },
+    { "type": "block", "value": 3, "target": "player" }
+  ]
+}
