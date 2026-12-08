@@ -1,0 +1,11 @@
+{
+  "id": "card_mat_weave",
+  "name": "席纹",
+  "faction": "paper",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "block", "value": 3, "target": "player" },
+    { "type": "apply_status", "status": "frail", "value": 1, "target": "selected_enemy" }
+  ]
+}

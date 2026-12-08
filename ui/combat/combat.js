@@ -593,6 +593,8 @@ function boot() {
     still = "preview-fish.json";
   } else if (frame === "exit") {
     still = "preview-exit.json";
+  } else if (frame === "willow") {
+    still = "preview-willow.json";
   }
   fetch(still).then(function (resp) {
     return resp.json();

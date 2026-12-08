@@ -1,0 +1,30 @@
+{
+  "id": "event_willow",
+  "name": "柳荫",
+  "text": "席子尽头有两棵柳。有人坐在荫里编斗笠。",
+  "choices": [
+    {
+      "label": "帮他递篾",
+      "text": "得 6 香火",
+      "effects": [
+        { "type": "incense", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一顶斗笠",
+      "text": "花 9 香火\n添一张斗笠",
+      "effects": [
+        { "type": "incense", "value": -9 },
+        { "type": "add_card", "card": "card_rain_hat" }
+      ]
+    },
+    {
+      "label": "折一根柳",
+      "text": "磕伤 2 点\n添一张柳枝",
+      "effects": [
+        { "type": "damage", "value": 2 },
+        { "type": "add_card", "card": "card_willow_wand" }
+      ]
+    }
+  ]
+}
