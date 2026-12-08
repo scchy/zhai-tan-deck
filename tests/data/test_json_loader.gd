@@ -20,7 +20,7 @@ func test_loads_fire_talisman_from_sample_json() -> void:
 
 func test_loads_every_sample_card() -> void:
 	var cards: Array[CardData] = JsonLoader.load_cards_from_dir("res://data/cards")
-	assert_eq(cards.size(), 38)
+	assert_eq(cards.size(), 42)
 	var ids: Array[String] = []
 	for i in cards.size():
 		ids.append(cards[i].id)
@@ -62,6 +62,10 @@ func test_loads_every_sample_card() -> void:
 	assert_true(ids.has("card_willow_wand"))
 	assert_true(ids.has("card_catkin"))
 	assert_true(ids.has("card_mat_weave"))
+	assert_true(ids.has("card_cloth_shoe"))
+	assert_true(ids.has("card_stone_step"))
+	assert_true(ids.has("card_see_guest"))
+	assert_true(ids.has("card_shoe_thread"))
 
 
 func test_loads_paper_doll_enemy() -> void:

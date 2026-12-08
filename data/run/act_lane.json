@@ -110,7 +110,7 @@
       "column": 6,
       "row": 2,
       "event": "res://data/events/event_tea.json",
-      "next": ["end"]
+      "next": ["sill"]
     },
     {
       "id": "willow",
@@ -166,13 +166,22 @@
       "row": 1,
       "enemy": "res://data/enemies/enemy_shigandang.json",
       "incense": 22,
+      "next": ["sill"]
+    },
+    {
+      "id": "sill",
+      "name": "门槛",
+      "kind": "event",
+      "column": 6,
+      "row": 1,
+      "event": "res://data/events/event_sill.json",
       "next": ["end"]
     },
     {
       "id": "end",
       "name": "出巷",
       "kind": "event",
-      "column": 6,
+      "column": 7,
       "row": 1,
       "event": "res://data/events/event_exit.json",
       "next": []

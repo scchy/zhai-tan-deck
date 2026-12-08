@@ -74,6 +74,8 @@ func _at_the_exit(first_stop: String) -> RunSession:
 		assert_true(run.choose_reward(0))
 		assert_true(run.travel(_open_index(run, "茶棚")))
 		assert_true(run.pick_choice(2))
+		assert_true(run.travel(_open_index(run, "门槛")))
+		assert_true(run.pick_choice(2))
 	else:
 		_win(run, "纸扎巷")
 		assert_true(run.choose_reward(0))
@@ -85,6 +87,8 @@ func _at_the_exit(first_stop: String) -> RunSession:
 		assert_true(run.pick_choice(2))
 		_win(run, "石坊")
 		assert_true(run.choose_reward(0))
+		assert_true(run.travel(_open_index(run, "门槛")))
+		assert_true(run.pick_choice(2))
 	assert_true(run.travel(_open_index(run, "出巷")))
 	return run
 

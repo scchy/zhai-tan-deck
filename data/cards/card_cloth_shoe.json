@@ -1,0 +1,11 @@
+{
+  "id": "card_cloth_shoe",
+  "name": "布鞋",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "block", "value": 6, "target": "player" },
+    { "type": "modify_sha", "value": 1 }
+  ]
+}
