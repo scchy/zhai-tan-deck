@@ -1,0 +1,11 @@
+{
+  "id": "card_paper_lantern",
+  "name": "纸灯",
+  "faction": "folk",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 4, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "burn", "value": 1, "target": "selected_enemy" }
+  ]
+}
