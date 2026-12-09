@@ -175,7 +175,7 @@
       "column": 6,
       "row": 1,
       "event": "res://data/events/event_sill.json",
-      "next": ["end", "lantern"]
+      "next": ["end", "lantern", "hearth"]
     },
     {
       "id": "lantern",
@@ -184,6 +184,15 @@
       "column": 7,
       "row": 0,
       "event": "res://data/events/event_lantern.json",
+      "next": ["end"]
+    },
+    {
+      "id": "hearth",
+      "name": "炉边",
+      "kind": "event",
+      "column": 7,
+      "row": 2,
+      "event": "res://data/events/event_hearth.json",
       "next": ["end"]
     },
     {

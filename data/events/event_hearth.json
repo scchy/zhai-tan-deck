@@ -1,0 +1,29 @@
+{
+  "id": "event_hearth",
+  "name": "炉边",
+  "text": "出巷边上支着一口小炉。炉里的火是白天的。",
+  "choices": [
+    {
+      "label": "帮他添柴",
+      "text": "得 6 香火",
+      "effects": [
+        { "type": "incense", "value": 6 }
+      ]
+    },
+    {
+      "label": "买一块炊饼",
+      "text": "花 7 香火\n添一张炊饼",
+      "effects": [
+        { "type": "incense", "value": -7 },
+        { "type": "add_card", "card": "card_rice_cake" }
+      ]
+    },
+    {
+      "label": "烤烤手",
+      "text": "气血回复 4",
+      "effects": [
+        { "type": "heal", "value": 4 }
+      ]
+    }
+  ]
+}

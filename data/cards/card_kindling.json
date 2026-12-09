@@ -1,0 +1,11 @@
+{
+  "id": "card_kindling",
+  "name": "柴火",
+  "faction": "wulei",
+  "yang_cost": 1,
+  "sha_delta": 0,
+  "effects": [
+    { "type": "damage", "value": 3, "target": "selected_enemy" },
+    { "type": "apply_status", "status": "burn", "value": 2, "target": "selected_enemy" }
+  ]
+}
